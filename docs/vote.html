@@ -55,11 +55,22 @@
   }
   }
   * { box-sizing: border-box; margin: 0; }
+  /* Paper-grain texture — baked into the body's own background layer, so it
+     costs the same single paint a flat color would (no extra element, no
+     filter, no compositing layer). Tiles are alpha-baked so any palette
+     color shows through; keep these rules OUTSIDE the :root blocks that
+     scripts/palettes.py regenerates. */
   body {
     font-family: 'DM Sans', -apple-system, 'Roboto', 'Segoe UI', sans-serif;
-    background: var(--bg); color: var(--text); min-height: 100vh;
+    background-color: var(--bg);
+    background-image: url("tex-grain.png");
+    background-size: 256px 256px;
+    color: var(--text); min-height: 100vh;
     display: flex; flex-direction: column; align-items: center;
     padding: 24px 16px 48px;
+  }
+  @media (prefers-color-scheme: dark) {
+    body { background-image: url("tex-grain-light.png"); }
   }
   .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
   .brand .logo {
@@ -359,6 +370,9 @@ function renderPollShell() {
   $("pGroup").textContent = poll.groupName || "LivePulse poll";
   const [cls, label] = deadlineState(poll);
   const b = $("pBadge"); b.className = "badge " + cls; b.textContent = label;
+  // A11y: the badge's urgency lives in its color alone — surface the full
+  // state to screen readers instead of the bare visual label.
+  b.setAttribute("aria-label", "Poll status: " + label);
   $("pTitle").textContent = poll.title || "Untitled poll";
   $("pDesc").textContent = poll.description || "";
   $("pByline").innerHTML = `Created by <b>${esc(poll.creatorName || "organizer")}</b>` +

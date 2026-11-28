@@ -23,6 +23,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -48,6 +50,30 @@ fun DeadlineCountdownBadge(
     }
 
     val isExpired = deadlineTimestamp != null && currentTime > deadlineTimestamp
+
+    // A11y (grey-palette lens finding): the badge's urgency lives in the color
+    // alone — "Ends in 45m" in amber and "Ends in 5h" in green read the same
+    // to TalkBack. The semantics label carries the full state explicitly.
+    val a11yLabel = when {
+        isClosed -> "Poll status: closed"
+        isExpired -> "Poll status: expired"
+        deadlineTimestamp == null -> "Poll status: open, no deadline"
+        else -> {
+            val diff = deadlineTimestamp - currentTime
+            val hours = diff / (3600 * 1000)
+            val minutes = (diff % (3600 * 1000)) / (60 * 1000)
+            when {
+                diff <= 3600 * 1000 ->
+                    if (minutes > 0) "Poll status: open, ends in $minutes minutes — closing soon"
+                    else "Poll status: closing now"
+                hours < 24 -> "Poll status: open, ends in $hours hours $minutes minutes"
+                else -> {
+                    val days = hours / 24
+                    "Poll status: open, ends in $days days ${hours % 24} hours"
+                }
+            }
+        }
+    }
 
     val (bg, fg, label, icon) = when {
         isClosed -> {
@@ -113,6 +139,7 @@ fun DeadlineCountdownBadge(
         modifier = modifier
             .clip(RoundedCornerShape(50))
             .background(bg)
+            .semantics(mergeDescendants = true) { contentDescription = a11yLabel }
             .padding(horizontal = 10.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(5.dp)
