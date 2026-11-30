@@ -54,6 +54,8 @@ LIGHT_VARS = [
     ("--amber-bg", "status_ending_container_light"),
     ("--danger", "on_error_container_light"),
     ("--danger-bg", "error_container_light"),
+    ("--winner", "top_winner_gold"),
+    ("--on-winner", "on_primary_light"),
 ]
 DARK_VARS = [
     ("--primary", "primary_dark"),
@@ -72,6 +74,8 @@ DARK_VARS = [
     ("--amber-bg", "status_ending_container_dark"),
     ("--danger", "on_error_container_dark"),
     ("--danger-bg", "error_container_dark"),
+    ("--winner", "tertiary_dark"),
+    ("--on-winner", "on_tertiary_dark"),
 ]
 
 

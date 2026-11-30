@@ -33,6 +33,8 @@
     --amber-bg: #FFEDD5;
     --danger: #991B1B;
     --danger-bg: #FEE2E2;
+    --winner: #92400E;
+    --on-winner: #FFFFFF;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -52,6 +54,8 @@
     --amber-bg: #431407;
     --danger: #FEE2E2;
     --danger-bg: #7F1D1D;
+    --winner: #FBBF24;
+    --on-winner: #451A03;
   }
   }
   * { box-sizing: border-box; margin: 0; }
@@ -135,7 +139,7 @@
   .field:focus { outline: 2px solid var(--primary); border-color: transparent; }
   label.lbl { display: block; font-size: 12.5px; color: var(--muted); margin: 12px 0 6px; }
   .btn {
-    width: 100%; padding: 14px; border: none; border-radius: 12px; cursor: pointer;
+    width: 100%; padding: 14px; border: none; border-radius: 16px; cursor: pointer;
     font: inherit; font-size: 15px; font-weight: 700; margin-top: 14px;
     background: var(--primary); color: var(--on-primary);
   }
@@ -146,7 +150,9 @@
     flex: 1; padding: 12px 6px; border-radius: 12px; border: 1px solid var(--border);
     background: var(--surface); color: var(--text); cursor: pointer; font: inherit;
     font-size: 13px; font-weight: 600; text-align: center;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
   }
+  .rsvp-chip svg { width: 15px; height: 15px; flex-shrink: 0; }
   .rsvp-chip.selected { border-color: var(--primary); background: var(--primary-container); color: var(--on-primary-container); }
   .result { margin-bottom: 14px; }
   .result .row { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
@@ -161,7 +167,7 @@
     color: var(--muted);
   }
   .tag {
-    display: inline-block; background: var(--primary); color: var(--on-primary);
+    display: inline-block; background: var(--winner); color: var(--on-winner);
     font-size: 9.5px; font-weight: 800; letter-spacing: 0.5px;
     border-radius: 999px; padding: 2px 7px; margin-left: 6px; vertical-align: 2px;
   }
@@ -224,9 +230,9 @@
     <div id="rsvpBlock" class="hidden">
       <div class="section-label" style="margin-top:16px;"><span>RSVP &amp; headcount</span></div>
       <div class="rsvp-grid">
-        <button class="rsvp-chip selected" data-rsvp="GOING">✓ Going</button>
-        <button class="rsvp-chip" data-rsvp="MAYBE">? Maybe</button>
-        <button class="rsvp-chip" data-rsvp="CANT_GO">✕ Can't go</button>
+        <button class="rsvp-chip selected" data-rsvp="GOING"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Going</button>
+        <button class="rsvp-chip" data-rsvp="MAYBE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.2-3 4"/><line x1="12" y1="17.2" x2="12" y2="17.3"/></svg>Maybe</button>
+        <button class="rsvp-chip" data-rsvp="CANT_GO"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>Can't go</button>
       </div>
       <div class="quorum" id="guestRow" style="margin-top:10px;">
         Bringing guests?
@@ -483,7 +489,7 @@ function renderResults() {
     const vs = [...votersByOpt[o.id]].length
       ? `<div class="voters">${[...votersByOpt[o.id]].length} voter${[...votersByOpt[o.id]].length === 1 ? "" : "s"}</div>` : "";
     return `<div class="result">
-      <div class="row"><span class="name">${esc(o.text)}${isTop ? '<span class="tag">TOP</span>' : ""}</span><span class="pct">${pct}%</span></div>
+      <div class="row"><span class="name">${esc(o.text)}${isTop ? '<span class="tag">LEADING</span>' : ""}</span><span class="pct"${isTop ? ' style="color:var(--winner)"' : ""}>${pct}%</span></div>
       <div class="count">${n} vote${n === 1 ? "" : "s"}${total ? ` (of ${total})` : ""}</div>
       <div class="bar"><div style="width:${pct}%"></div></div>${vs}
     </div>`;
