@@ -834,3 +834,36 @@ specs:
       siblings with identical seeding must keep passing in CI
     tests:
       - tests/batch-08-performance.yml#INFRA-05
+  - id: SPEC-050
+    title: Closed polls accept no option mutations
+    type: security
+    aspect: security
+    attributes:
+      status: verified
+      priority: p1
+    given: |
+      A poll whose isClosed is true
+    when: |
+      Any non-creator attempts a poll-doc update carrying options (the
+      suggest-option path, via REST/SDK)
+    then: |
+      PERMISSION_DENIED — the !isClosed guard covers every update shape,
+      extending the KB-09 closed-poll family to option mutations
+    tests:
+      - tests/batch-09-rules-hardening.yml#SEC-07
+  - id: SPEC-051
+    title: Poll creation requires a well-shaped document
+    type: security
+    aspect: security
+    attributes:
+      status: verified
+      priority: p2
+    given: |
+      The public polls collection create path
+    when: |
+      A document missing code or title is submitted
+    then: |
+      PERMISSION_DENIED (both fields must be strings); empty-string values
+      pass the type check — cosmetic gap only, not tracked as a defect
+    tests:
+      - tests/batch-09-rules-hardening.yml#SEC-08

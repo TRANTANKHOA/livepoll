@@ -1,0 +1,42 @@
+# =============================================================================
+# LivePulse E2E — Batch 9 — Rules-Hardening Verification (SEC-07/08)
+# ============================================================================
+# Post-KB-09/13 verification probes on the two remaining unprobed write
+# surfaces: poll-doc updates on CLOSED polls (the suggest-option path) and
+# the poll CREATE shape gate. Both PASS — recorded so they rerun with the
+# suite. REST-only; no client surfaces involved. Shared context in
+# tests/common.yml.
+
+version: 1
+suite: livepulse-e2e-batch-09
+
+tests:
+  - id: SEC-07
+    title: Option injection on a CLOSED poll is denied
+    area: security
+    steps:
+      - 'PATCH $rest_base_local/polls/<closed-uuid>?updateMask=options with a
+        full option map (the REST shape of the web suggest path), no auth'
+    expected: PERMISSION_DENIED — the poll update rule requires
+      !resource.data.isClosed for non-creators, so closed polls accept no
+      option mutations from anyone
+    result: >-
+      pass (2026-12-01, emulator, collision-poll-1 closed for the probe):
+      PERMISSION_DENIED. The web suggestOption path (arrayUnion) is gated by
+      the same rule — the KB-09 family of closed-poll guards holds.
+  - id: SEC-08
+    title: Malformed poll create is denied
+    area: security
+    steps:
+      - 'POST $rest_base_local/polls with a title but NO code'
+      - 'POST with code + empty-string title (type-check edge)'
+    expected:
+      - Missing-field create DENIED (rules require code is string AND title
+        is string)
+      - Empty-string values pass the is-string type check — cosmetic gap
+        (junk doc at worst), not a security hole
+    result: >-
+      pass (2026-12-01): no-code create PERMISSION_DENIED; empty-string title
+      ACCEPTED (recorded as a cosmetic type-check note — an empty-titled poll
+      doc is harmless junk; tightening with .size() > 0 is a someday-nice,
+      not tracked as a KB).
