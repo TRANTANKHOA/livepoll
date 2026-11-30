@@ -75,6 +75,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import com.plutusoft.livepulse.data.local.entity.GroupEntity
 import com.plutusoft.livepulse.ui.theme.SecondaryLight
+import com.plutusoft.livepulse.ui.theme.travertineBackground
 import com.plutusoft.livepulse.ui.theme.StatusActive
 import com.plutusoft.livepulse.ui.theme.StatusEndingSoon
 import com.plutusoft.livepulse.ui.viewmodel.PollViewModel
@@ -144,7 +145,7 @@ fun NotificationSettingsScreen(
             modifier = modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(MaterialTheme.colorScheme.background),
+                .travertineBackground(),
             contentPadding = PaddingValues(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {

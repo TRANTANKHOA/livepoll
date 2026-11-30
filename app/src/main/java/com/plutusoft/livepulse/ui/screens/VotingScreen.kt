@@ -76,6 +76,7 @@ import com.plutusoft.livepulse.ui.components.DeadlineCountdownBadge
 import com.plutusoft.livepulse.ui.components.ProviderBadge
 import com.plutusoft.livepulse.ui.components.UserSwitcherDialog
 import com.plutusoft.livepulse.ui.theme.SecondaryLight
+import com.plutusoft.livepulse.ui.theme.travertineBackground
 import com.plutusoft.livepulse.ui.theme.StatusActive
 import com.plutusoft.livepulse.ui.theme.StatusMaybe
 import com.plutusoft.livepulse.ui.theme.StatusTokens
@@ -226,7 +227,7 @@ fun VotingScreen(
             modifier = modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(MaterialTheme.colorScheme.background)
+                .travertineBackground()
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)

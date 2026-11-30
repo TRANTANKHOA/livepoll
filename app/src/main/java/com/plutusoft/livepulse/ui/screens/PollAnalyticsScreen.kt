@@ -84,6 +84,7 @@ import com.plutusoft.livepulse.ui.components.DeadlineCountdownBadge
 import com.plutusoft.livepulse.ui.components.HeadcountSummaryCard
 import com.plutusoft.livepulse.ui.components.SharePollDialog
 import com.plutusoft.livepulse.ui.theme.PrimaryLight
+import com.plutusoft.livepulse.ui.theme.travertineBackground
 import com.plutusoft.livepulse.ui.theme.SecondaryLight
 import com.plutusoft.livepulse.ui.theme.StatusActive
 import com.plutusoft.livepulse.ui.theme.StatusMaybe
@@ -256,7 +257,7 @@ fun PollAnalyticsScreen(
             modifier = modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(MaterialTheme.colorScheme.background)
+                .travertineBackground()
         ) {
             // Offline transparency: a ballot saved on this device but not yet
             // published to the cloud is invisible to other voters — say so.

@@ -73,6 +73,7 @@ import androidx.compose.ui.unit.sp
 import com.plutusoft.livepulse.data.local.entity.PollOptionEntity
 import com.plutusoft.livepulse.data.model.PollTemplate
 import com.plutusoft.livepulse.ui.theme.SecondaryLight
+import com.plutusoft.livepulse.ui.theme.travertineBackground
 import com.plutusoft.livepulse.ui.viewmodel.PollViewModel
 import java.util.UUID
 
@@ -213,7 +214,7 @@ fun CreatePollScreen(
             modifier = modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(MaterialTheme.colorScheme.background)
+                .travertineBackground()
                 .verticalScroll(rememberScrollState())
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)

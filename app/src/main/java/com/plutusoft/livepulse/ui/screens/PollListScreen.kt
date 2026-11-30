@@ -104,6 +104,7 @@ import com.plutusoft.livepulse.ui.components.SharePollDialog
 import com.plutusoft.livepulse.ui.components.TemplatesBottomSheet
 import com.plutusoft.livepulse.ui.components.UserSwitcherDialog
 import com.plutusoft.livepulse.ui.theme.PrimaryLight
+import com.plutusoft.livepulse.ui.theme.travertineBackground
 import com.plutusoft.livepulse.ui.theme.SecondaryLight
 import com.plutusoft.livepulse.ui.theme.StatusActive
 import com.plutusoft.livepulse.ui.theme.TertiaryLight
@@ -365,7 +366,7 @@ fun PollListScreen(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(innerPadding)
-                .background(MaterialTheme.colorScheme.background),
+                .travertineBackground(),
             contentPadding = PaddingValues(bottom = 96.dp, top = 4.dp, start = 16.dp, end = 16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
