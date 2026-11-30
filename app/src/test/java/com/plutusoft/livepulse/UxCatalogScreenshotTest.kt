@@ -109,7 +109,7 @@ class UxCatalogScreenshotTest {
                 )
             }
         }
-        composeTestRule.waitUntil(timeoutMillis = 30_000) { vm.allPolls.value.isNotEmpty() }
+        composeTestRule.waitUntil(timeoutMillis = 90_000) { vm.allPolls.value.isNotEmpty() }
         composeTestRule.waitForIdle()
         composeTestRule.onRoot().captureRoboImage(filePath = "src/test/screenshots/ux_poll_list_demo.png")
     }
@@ -229,7 +229,7 @@ class UxCatalogScreenshotTest {
                 )
             }
         }
-        composeTestRule.waitUntil(timeoutMillis = 30_000) { vm.allPolls.value.isNotEmpty() }
+        composeTestRule.waitUntil(timeoutMillis = 90_000) { vm.allPolls.value.isNotEmpty() }
         composeTestRule.waitForIdle()
         composeTestRule.onRoot().captureRoboImage(filePath = "src/test/screenshots/ux_poll_list_sparse.png")
     }
@@ -249,7 +249,7 @@ class UxCatalogScreenshotTest {
                 )
             }
         }
-        composeTestRule.waitUntil(timeoutMillis = 30_000) { vm.allPolls.value.isNotEmpty() }
+        composeTestRule.waitUntil(timeoutMillis = 90_000) { vm.allPolls.value.isNotEmpty() }
         composeTestRule.waitForIdle()
         composeTestRule.onRoot().captureRoboImage(filePath = "src/test/screenshots/ux_poll_list_dark.png")
     }
@@ -269,7 +269,7 @@ class UxCatalogScreenshotTest {
                 )
             }
         }
-        composeTestRule.waitUntil(timeoutMillis = 30_000) { vm.allPolls.value.isNotEmpty() }
+        composeTestRule.waitUntil(timeoutMillis = 90_000) { vm.allPolls.value.isNotEmpty() }
         composeTestRule.waitForIdle()
         composeTestRule.onRoot().captureRoboImage(filePath = "src/test/screenshots/ux_poll_list_narrow.png")
     }

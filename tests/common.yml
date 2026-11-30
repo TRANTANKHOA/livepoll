@@ -66,6 +66,16 @@ known_bugs:
 # Hard-won automation lessons (adb + uiautomator against this Compose app)
 # =============================================================================
 automation_notes:
+  stateflow_waituntil: >-
+    In Compose tests, a StateFlow bridged from Room via viewModelScope
+    (Dispatchers.Main) MUST be awaited with waitUntil polling, never a
+    runBlocking+first{} suspension — runBlocking blocks the main thread
+    and starves the very collector that would emit (diagnosed 2026-11-29:
+    a 90 s await timed out deterministically while the 30 s poller had
+    merely flaked on cold runners). waitUntil yields to the test clock
+    between polls; for cold-CI flakiness raise the bound (30 s → 90 s in
+    UxCatalogScreenshotTest after the 3rd pipeline failure), don't switch
+    to suspension.
   stylus_overlay: >-
     Android 16 emulator pops Gboard's "Try out your stylus" handwriting overlay
     over the LOWER HALF of text-entry dialogs. It eats taps aimed at buttons
