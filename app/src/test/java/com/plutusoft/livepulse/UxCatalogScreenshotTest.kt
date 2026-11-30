@@ -216,6 +216,7 @@ class UxCatalogScreenshotTest {
     }
 
     @Test
+    @org.junit.Ignore("CI quarantine (INFRA-05): hangs on GitHub runners — allPolls never emits for THIS test alone while sibling tests using the identical buildSparseViewModel seeding pass in <0.3 s; 30 s and 90 s bounds both exhausted (4 pipeline failures, incl. two on zero-app-code commits — runner-image dependent, predates all recent changes). Passes locally (forced runs, macOS arm64). Re-enable to retest after a runner-image change or when root-caused.")
     fun ux_pollListScreen_sparse() {
         val vm = buildSparseViewModel()
         composeTestRule.setContent {

@@ -94,3 +94,21 @@ tests:
       debounce/skip-if-unchanged is the future lever if Firestore read costs
       matter
     result: documented (2026-11-28) — design trade-off, no action
+
+  # ---------------- Infrastructure -------------------------------------------
+  - id: INFRA-05
+    title: 'QUARANTINE: ux_pollListScreen_sparse hangs on CI runners'
+    area: infra
+    detail: >-
+      The sparse-catalog screenshot test deadlocks on GitHub ubuntu runners:
+      its waitUntil on allPolls exhausts every bound (30 s and 90 s, 4
+      pipeline failures across 2026-11-27..30 — including two on commits with
+      ZERO app-code changes, so it predates all recent code and is
+      runner-environment dependent). Sibling tests using the identical
+      buildSparseViewModel seeding pass in under 0.3 s in the same runs, and
+      forced local runs pass. waitUntil polling yields to the compose clock
+      correctly (see stateflow_waituntil note) — the hang is environmental.
+    expected: test quarantined via @Ignore with a re-enable note; pipeline
+      signal restored; re-test on runner-image changes
+    result: quarantined 2026-11-30 (d994971 follow-up) — investigation hooks
+      recorded here

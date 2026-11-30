@@ -817,3 +817,20 @@ specs:
       future lever if read costs matter
     tests:
       - tests/batch-08-performance.yml#PERF-06
+  - id: SPEC-049
+    title: CI-hanging sparse-catalog test stays quarantined until root-caused
+    type: constraint
+    aspect: infrastructure
+    attributes:
+      status: quarantined
+      priority: p1
+      note: "INFRA-05 — environmental deadlock on GitHub runners; re-enable on runner-image change"
+    given: |
+      The GitHub pipeline runs the unit suite
+    when: |
+      ux_pollListScreen_sparse is encountered
+    then: |
+      It is @Ignore'd (with re-enable note) so pipeline signal stays trustworthy;
+      siblings with identical seeding must keep passing in CI
+    tests:
+      - tests/batch-08-performance.yml#INFRA-05
