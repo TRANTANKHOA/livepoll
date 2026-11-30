@@ -3,6 +3,7 @@ package com.plutusoft.livepulse.ui.screens
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -86,6 +87,7 @@ import com.plutusoft.livepulse.ui.theme.PrimaryLight
 import com.plutusoft.livepulse.ui.theme.SecondaryLight
 import com.plutusoft.livepulse.ui.theme.StatusActive
 import com.plutusoft.livepulse.ui.theme.StatusMaybe
+import com.plutusoft.livepulse.ui.theme.StatusTokens
 import com.plutusoft.livepulse.ui.theme.TopWinnerGold
 import com.plutusoft.livepulse.ui.viewmodel.PollViewModel
 import java.text.SimpleDateFormat
@@ -607,7 +609,7 @@ fun PollAnalyticsScreen(
                                         // RSVP pill
                                         val (rsvpBg, rsvpFg) = when (firstVote.rsvpStatus) {
                                             "GOING" -> MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.primary
-                                            "MAYBE" -> StatusMaybe.copy(alpha = 0.15f) to StatusMaybe
+                                            "MAYBE" -> StatusTokens.maybeContainer to StatusTokens.onMaybeContainer
                                             else -> MaterialTheme.colorScheme.error.copy(alpha = 0.15f) to MaterialTheme.colorScheme.error
                                         }
                                         Box(
@@ -803,6 +805,13 @@ private fun WinnerSpotlightCard(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            // Winner accent is theme-aware: bronze on light stone (7.5:1) but
+            // honey-tertiary on dark — bronze-on-clay reads 1.3:1 in dark mode.
+            val winnerAccent = if (isSystemInDarkTheme()) {
+                MaterialTheme.colorScheme.tertiary
+            } else {
+                TopWinnerGold
+            }
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -811,13 +820,13 @@ private fun WinnerSpotlightCard(
                     modifier = Modifier
                         .size(36.dp)
                         .clip(CircleShape)
-                        .background(TopWinnerGold),
+                        .background(winnerAccent),
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
                         imageVector = Icons.Default.EmojiEvents,
                         contentDescription = "Leader",
-                        tint = Color.White,
+                        tint = MaterialTheme.colorScheme.onTertiary,
                         modifier = Modifier.size(22.dp)
                     )
                 }
@@ -826,7 +835,7 @@ private fun WinnerSpotlightCard(
                         text = "In the lead",
                         fontWeight = FontWeight.ExtraBold,
                         fontSize = 13.sp,
-                        color = TopWinnerGold
+                        color = winnerAccent
                     )
                     Text(
                         text = "$winningVoteCount ${if (winningVoteCount == 1) "vote" else "votes"} " +

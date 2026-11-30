@@ -28,8 +28,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.plutusoft.livepulse.ui.theme.StatusActive
-import com.plutusoft.livepulse.ui.theme.StatusClosed
+import com.plutusoft.livepulse.ui.theme.StatusTokens
 import kotlinx.coroutines.delay
 
 @Composable
@@ -78,24 +77,24 @@ fun DeadlineCountdownBadge(
     val (bg, fg, label, icon) = when {
         isClosed -> {
             Tuple4(
-                StatusClosed.copy(alpha = 0.15f),
-                StatusClosed,
+                StatusTokens.closedContainer,
+                StatusTokens.onClosedContainer,
                 "Closed",
                 Icons.Default.Lock
             )
         }
         isExpired -> {
             Tuple4(
-                StatusClosed.copy(alpha = 0.15f),
-                StatusClosed,
+                StatusTokens.closedContainer,
+                StatusTokens.onClosedContainer,
                 "Expired",
                 Icons.Default.Lock
             )
         }
         deadlineTimestamp == null -> {
             Tuple4(
-                StatusActive.copy(alpha = 0.15f),
-                StatusActive,
+                StatusTokens.activeContainer,
+                StatusTokens.onActiveContainer,
                 "Open (No Deadline)",
                 Icons.Default.Schedule
             )
@@ -116,8 +115,8 @@ fun DeadlineCountdownBadge(
                 }
                 hours < 24 -> {
                     Tuple4(
-                        StatusActive.copy(alpha = 0.15f),
-                        StatusActive,
+                        StatusTokens.activeContainer,
+                        StatusTokens.onActiveContainer,
                         "Ends in ${hours}h ${minutes}m",
                         Icons.Default.Schedule
                     )
@@ -125,8 +124,8 @@ fun DeadlineCountdownBadge(
                 else -> {
                     val days = hours / 24
                     Tuple4(
-                        StatusActive.copy(alpha = 0.15f),
-                        StatusActive,
+                        StatusTokens.activeContainer,
+                        StatusTokens.onActiveContainer,
                         "Ends in ${days}d ${hours % 24}h",
                         Icons.Default.Schedule
                     )

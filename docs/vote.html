@@ -27,11 +27,11 @@
     --text: #1C1917;
     --muted: #57534E;
     --border: #D6D3D1;
-    --green: #4D7C0F;
-    --green-bg: #E4EBE3;
-    --amber: #B45309;
-    --amber-bg: #FEF3C7;
-    --danger: #DC2626;
+    --green: #3F6212;
+    --green-bg: #EAF2DC;
+    --amber: #9A3412;
+    --amber-bg: #FFEDD5;
+    --danger: #991B1B;
     --danger-bg: #FEE2E2;
   }
   @media (prefers-color-scheme: dark) {
@@ -46,31 +46,31 @@
     --text: #FAF9F7;
     --muted: #A8A29E;
     --border: #57534E;
-    --green: #4D7C0F;
-    --green-bg: #14532D;
-    --amber: #FBBF24;
-    --amber-bg: #78350F;
-    --danger: #F87171;
+    --green: #A9CFA0;
+    --green-bg: #1F2D1B;
+    --amber: #FB923C;
+    --amber-bg: #431407;
+    --danger: #FEE2E2;
     --danger-bg: #7F1D1D;
   }
   }
   * { box-sizing: border-box; margin: 0; }
-  /* Paper-grain texture — baked into the body's own background layer, so it
-     costs the same single paint a flat color would (no extra element, no
-     filter, no compositing layer). Tiles are alpha-baked so any palette
-     color shows through; keep these rules OUTSIDE the :root blocks that
-     scripts/palettes.py regenerates. */
+  /* Travertine texture (user pick 2026-11-30) — baked into the body's own
+     background layer, so it costs the same single paint a flat color would
+     (no extra element, no filter, no compositing layer). Tiles are
+     alpha-baked so any palette color shows through; keep these rules
+     OUTSIDE the :root blocks that scripts/palettes.py regenerates. */
   body {
     font-family: 'DM Sans', -apple-system, 'Roboto', 'Segoe UI', sans-serif;
     background-color: var(--bg);
-    background-image: url("tex-grain.png");
+    background-image: url("tex-travertine.png");
     background-size: 256px 256px;
     color: var(--text); min-height: 100vh;
     display: flex; flex-direction: column; align-items: center;
     padding: 24px 16px 48px;
   }
   @media (prefers-color-scheme: dark) {
-    body { background-image: url("tex-grain-light.png"); }
+    body { background-image: url("tex-travertine-light.png"); }
   }
   .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
   .brand .logo {

@@ -48,11 +48,11 @@ LIGHT_VARS = [
     ("--text", "on_surface_light"),
     ("--muted", "on_surface_variant_light"),
     ("--border", "outline_variant_light"),
-    ("--green", "status_active"),
-    ("--green-bg", "secondary_container_light"),
-    ("--amber", "tertiary_light"),
-    ("--amber-bg", "tertiary_container_light"),
-    ("--danger", "error_light"),
+    ("--green", "status_active_on_light"),
+    ("--green-bg", "status_active_container_light"),
+    ("--amber", "status_ending_on_light"),
+    ("--amber-bg", "status_ending_container_light"),
+    ("--danger", "on_error_container_light"),
     ("--danger-bg", "error_container_light"),
 ]
 DARK_VARS = [
@@ -66,11 +66,11 @@ DARK_VARS = [
     ("--text", "on_surface_dark"),
     ("--muted", "on_surface_variant_dark"),
     ("--border", "outline_variant_dark"),
-    ("--green", "status_active"),
-    ("--green-bg", "secondary_container_dark"),
-    ("--amber", "tertiary_dark"),
-    ("--amber-bg", "tertiary_container_dark"),
-    ("--danger", "error_dark"),
+    ("--green", "status_active_on_dark"),
+    ("--green-bg", "status_active_container_dark"),
+    ("--amber", "status_ending_on_dark"),
+    ("--amber-bg", "status_ending_container_dark"),
+    ("--danger", "on_error_container_dark"),
     ("--danger-bg", "error_container_dark"),
 ]
 
@@ -172,6 +172,22 @@ def load_palettes() -> dict:
         categories = dict(default_categories)
         categories.update(merged.get("categories", {}))
         merged["categories"] = categories
+        # Text-safe status pairs (WCAG AA on both themes) — single status_*
+        # tokens remain for non-text fills/icons. Earth-family defaults;
+        # palettes override per-status in yml via `status_pairs:`.
+        default_status_pairs = {
+            "status_active_on_light": "#3F6212", "status_active_container_light": "#EAF2DC",
+            "status_active_on_dark": "#A9CFA0", "status_active_container_dark": "#1F2D1B",
+            "status_maybe_on_light": "#92400E", "status_maybe_container_light": "#FEF3C7",
+            "status_maybe_on_dark": "#FBBF24", "status_maybe_container_dark": "#451A03",
+            "status_ending_on_light": "#9A3412", "status_ending_container_light": "#FFEDD5",
+            "status_ending_on_dark": "#FB923C", "status_ending_container_dark": "#431407",
+            "status_closed_on_light": "#57534E", "status_closed_container_light": "#E7E5E4",
+            "status_closed_on_dark": "#D6D3D1", "status_closed_container_dark": "#292524",
+        }
+        status_pairs = dict(default_status_pairs)
+        status_pairs.update(merged.get("status_pairs", {}))
+        merged["status_pairs"] = status_pairs
         merged["note"] = entry.get("note", "")
         merged["abstract"] = bool(entry.get("abstract", False))
         resolved[name] = merged
@@ -315,6 +331,17 @@ def emit_color_kt(name: str, palette: dict, flat: dict) -> str:
         "",
         block("Status Colors", [
             "status_active", "status_maybe", "status_ending_soon", "status_closed",
+        ]),
+        "",
+        block("Status Container Pairs (text-safe on both themes, WCAG AA)", [
+            "status_active_on_light", "status_active_container_light",
+            "status_active_on_dark", "status_active_container_dark",
+            "status_maybe_on_light", "status_maybe_container_light",
+            "status_maybe_on_dark", "status_maybe_container_dark",
+            "status_ending_on_light", "status_ending_container_light",
+            "status_ending_on_dark", "status_ending_container_dark",
+            "status_closed_on_light", "status_closed_container_light",
+            "status_closed_on_dark", "status_closed_container_dark",
         ]),
         "",
         block("Category Colors", [

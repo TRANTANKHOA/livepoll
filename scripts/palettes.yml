@@ -224,6 +224,25 @@ earth:
     status_maybe: "#F59E0B"
     status_ending_soon: "#C2410C"
     status_closed: "#A8A29E"
+  # Text-safe status pairs (WCAG AA both themes) — badges/chips/labels paint
+  # `on_*` text on `container_*` fills. Values = earth-family defaults.
+  status_pairs:
+    status_active_on_light: "#3F6212"
+    status_active_container_light: "#EAF2DC"
+    status_active_on_dark: "#A9CFA0"
+    status_active_container_dark: "#1F2D1B"
+    status_maybe_on_light: "#92400E"
+    status_maybe_container_light: "#FEF3C7"
+    status_maybe_on_dark: "#FBBF24"
+    status_maybe_container_dark: "#451A03"
+    status_ending_on_light: "#9A3412"
+    status_ending_container_light: "#FFEDD5"
+    status_ending_on_dark: "#FB923C"
+    status_ending_container_dark: "#431407"
+    status_closed_on_light: "#57534E"
+    status_closed_container_light: "#E7E5E4"
+    status_closed_on_dark: "#D6D3D1"
+    status_closed_container_dark: "#292524"
   categories:
     category_soccer: "#15803D"
     category_drinks: "#0284C7"

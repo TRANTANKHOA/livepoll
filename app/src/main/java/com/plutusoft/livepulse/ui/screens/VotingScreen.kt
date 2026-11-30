@@ -78,6 +78,7 @@ import com.plutusoft.livepulse.ui.components.UserSwitcherDialog
 import com.plutusoft.livepulse.ui.theme.SecondaryLight
 import com.plutusoft.livepulse.ui.theme.StatusActive
 import com.plutusoft.livepulse.ui.theme.StatusMaybe
+import com.plutusoft.livepulse.ui.theme.StatusTokens
 import com.plutusoft.livepulse.ui.theme.TopWinnerGold
 import com.plutusoft.livepulse.ui.viewmodel.PollViewModel
 
@@ -424,7 +425,9 @@ fun VotingScreen(
                             color = StatusMaybe,
                             isSelected = rsvpStatus == "MAYBE",
                             onClick = { rsvpStatus = "MAYBE" },
-                            modifier = Modifier.weight(1f)
+                            modifier = Modifier.weight(1f),
+                            selectedContentColor = StatusTokens.onMaybeContainer,
+                            selectedContainerColor = StatusTokens.maybeContainer
                         )
                         RsvpChoiceChip(
                             label = "Can't Go",
@@ -781,18 +784,22 @@ private fun RsvpChoiceChip(
     color: Color,
     isSelected: Boolean,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    // Text-safe overrides for statuses whose plain token can't pass AA in
+    // both themes (e.g. amber "Maybe"): selectedContent on selectedContainer.
+    selectedContentColor: Color = color,
+    selectedContainerColor: Color = color.copy(alpha = 0.15f)
 ) {
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(16.dp))
             .background(
-                if (isSelected) color.copy(alpha = 0.15f)
+                if (isSelected) selectedContainerColor
                 else MaterialTheme.colorScheme.surfaceVariant
             )
             .border(
                 if (isSelected) 1.5.dp else 0.dp,
-                if (isSelected) color else Color.Transparent,
+                if (isSelected) selectedContentColor else Color.Transparent,
                 RoundedCornerShape(16.dp)
             )
             .clickable { onClick() }
@@ -806,14 +813,14 @@ private fun RsvpChoiceChip(
             Icon(
                 imageVector = icon,
                 contentDescription = null,
-                tint = if (isSelected) color else MaterialTheme.colorScheme.onSurfaceVariant,
+                tint = if (isSelected) selectedContentColor else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(20.dp)
             )
             Text(
                 text = label,
                 fontSize = 12.sp,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                color = if (isSelected) color else MaterialTheme.colorScheme.onSurface
+                color = if (isSelected) selectedContentColor else MaterialTheme.colorScheme.onSurface
             )
         }
     }

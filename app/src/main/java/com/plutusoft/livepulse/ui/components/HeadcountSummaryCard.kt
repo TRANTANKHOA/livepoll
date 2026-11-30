@@ -40,8 +40,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.plutusoft.livepulse.data.model.RsvpHeadcount
 import com.plutusoft.livepulse.ui.theme.GeometricAccent
-import com.plutusoft.livepulse.ui.theme.StatusActive
 import com.plutusoft.livepulse.ui.theme.StatusMaybe
+import com.plutusoft.livepulse.ui.theme.StatusTokens
 
 @Composable
 fun HeadcountSummaryCard(
@@ -91,7 +91,7 @@ fun HeadcountSummaryCard(
                             .clip(RoundedCornerShape(50))
                             .background(
                                 if (rsvp.totalAttendingHeadcount >= targetHeadcount)
-                                    StatusActive.copy(alpha = 0.2f)
+                                    StatusTokens.activeContainer
                                 else
                                     MaterialTheme.colorScheme.surface
                             )
@@ -101,7 +101,7 @@ fun HeadcountSummaryCard(
                             text = "Target: ${rsvp.totalAttendingHeadcount}/$targetHeadcount",
                             fontSize = 11.sp,
                             fontWeight = FontWeight.Bold,
-                            color = if (rsvp.totalAttendingHeadcount >= targetHeadcount) StatusActive else MaterialTheme.colorScheme.onSurfaceVariant
+                            color = if (rsvp.totalAttendingHeadcount >= targetHeadcount) StatusTokens.onActiveContainer else MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
                 }
@@ -117,13 +117,13 @@ fun HeadcountSummaryCard(
                             .fillMaxWidth()
                             .height(8.dp)
                             .clip(RoundedCornerShape(4.dp)),
-                        color = if (progress >= 1f) StatusActive else MaterialTheme.colorScheme.primary,
+                        color = if (progress >= 1f) StatusTokens.onActiveContainer else MaterialTheme.colorScheme.primary,
                         trackColor = MaterialTheme.colorScheme.surface
                     )
                     Text(
                         text = if (progress >= 1f) "🎉 Target reached for match/outing!" else "${targetHeadcount - rsvp.totalAttendingHeadcount} more attendees needed for full headcount",
                         fontSize = 11.sp,
-                        color = if (progress >= 1f) StatusActive else MaterialTheme.colorScheme.onSurfaceVariant
+                        color = if (progress >= 1f) StatusTokens.onActiveContainer else MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
             }
@@ -147,7 +147,7 @@ fun HeadcountSummaryCard(
                     count = rsvp.maybeCount,
                     guests = 0,
                     icon = Icons.Default.Help,
-                    color = StatusMaybe,
+                    color = StatusTokens.onMaybeContainer,
                     bgColor = MaterialTheme.colorScheme.surface,
                     modifier = Modifier.weight(1f)
                 )

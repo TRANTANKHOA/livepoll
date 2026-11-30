@@ -55,9 +55,7 @@ import androidx.compose.ui.unit.sp
 import com.plutusoft.livepulse.data.local.entity.NotificationEntity
 import com.plutusoft.livepulse.ui.theme.PrimaryLight
 import com.plutusoft.livepulse.ui.theme.SecondaryLight
-import com.plutusoft.livepulse.ui.theme.StatusActive
-import com.plutusoft.livepulse.ui.theme.StatusClosed
-import com.plutusoft.livepulse.ui.theme.StatusEndingSoon
+import com.plutusoft.livepulse.ui.theme.StatusTokens
 import com.plutusoft.livepulse.ui.viewmodel.PollViewModel
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -186,10 +184,10 @@ private fun NotificationItemCard(
     onClick: () -> Unit
 ) {
     val (icon, iconColor) = when (notification.type) {
-        "DEADLINE_WARNING" -> Icons.Default.HourglassBottom to StatusEndingSoon
+        "DEADLINE_WARNING" -> Icons.Default.HourglassBottom to StatusTokens.onEndingContainer
         "NEW_VOTE" -> Icons.Default.HowToVote to PrimaryLight
-        "POLL_CLOSED" -> Icons.Default.Lock to StatusClosed
-        else -> Icons.Default.NotificationsActive to StatusActive
+        "POLL_CLOSED" -> Icons.Default.Lock to StatusTokens.onClosedContainer
+        else -> Icons.Default.NotificationsActive to StatusTokens.onActiveContainer
     }
 
     val dateFormat = SimpleDateFormat("MMM dd, HH:mm", Locale.getDefault())
