@@ -61,6 +61,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -331,6 +332,13 @@ fun PollAnalyticsScreen(
                 // cards whose content didn't change across vote emissions.
                 val outlineBorder = remember(outlineVariant) { BorderStroke(1.dp, outlineVariant) }
 
+                // KB-14: tab bodies are movable contents — switching tabs MOVES
+                // already-composed nodes instead of disposing and recomposing
+                // the whole subtree (61 ms median → budget-class).
+                val chartsContent = remember { movableContentOf { d: PollWithDetails, b: BorderStroke -> ChartsTabBody(d, b) } }
+                val rsvpContent = remember { movableContentOf { d: PollWithDetails, b: BorderStroke -> RsvpTabBody(d, b) } }
+                val notesContent = remember { movableContentOf { d: PollWithDetails, b: BorderStroke -> NotesTabBody(d, b) } }
+
                 // Poll Banner Header
                 Card(
                     modifier = Modifier.fillMaxWidth(),
@@ -412,301 +420,16 @@ fun PollAnalyticsScreen(
                 }
 
                 // TAB 1: Visual Charts & Analytics
-                if (selectedTab == 0) {
-                    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        Text(
-                            text = "VOTE DISTRIBUTION",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp,
-                            letterSpacing = 1.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                        if (details.totalVotes == 0) {
-                            Card(
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = MaterialTheme.shapes.large,
-                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-                                border = outlineBorder
-                            ) {
-                                Column(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(24.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally,
-                                    verticalArrangement = Arrangement.spacedBy(8.dp)
-                                ) {
-                                    Text(text = "🗳️", fontSize = 30.sp)
-                                    Text(
-                                        text = "No votes yet",
-                                        fontWeight = FontWeight.Bold,
-                                        style = MaterialTheme.typography.titleMedium
-                                    )
-                                    Text(
-                                        text = "Share the code ${poll.code} with your group — results appear here the moment votes land.",
-                                        fontSize = 12.sp,
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                                    )
-                                }
-                            }
-                        } else {
-                            details.options.forEach { option ->
-                                val voteCount = details.getOptionVoteCount(option.id)
-                                val percent = details.getOptionVotePercent(option.id)
-                                val isLeader = winningOption?.id == option.id && voteCount > 0
-                                val voters = details.getOptionVoters(option.id)
-
-                                AnalyticsBarOptionCard(
-                                    option = option,
-                                    voteCount = voteCount,
-                                    votePercent = percent,
-                                    totalVotes = details.totalVotes,
-                                    isLeader = isLeader,
-                                    voters = voters
-                                )
-                            }
-                        }
-
-                        // Average Rating Box if available
-                        if (details.averageRating != null) {
-                            Card(
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = MaterialTheme.shapes.large,
-                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-                                border = outlineBorder
-                            ) {
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(20.dp),
-                                    verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(16.dp)
-                                ) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(52.dp)
-                                            .clip(CircleShape)
-                                            .background(MaterialTheme.colorScheme.primaryContainer),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Star,
-                                            contentDescription = null,
-                                            tint = MaterialTheme.colorScheme.primary,
-                                            modifier = Modifier.size(28.dp)
-                                        )
-                                    }
-                                    Column {
-                                        Text(
-                                            text = String.format(Locale.US, "%.1f / 5.0 Stars", details.averageRating),
-                                            fontWeight = FontWeight.Bold,
-                                            style = MaterialTheme.typography.titleMedium
-                                        )
-                                        Text(
-                                            text = "Average participant preference rating",
-                                            fontSize = 12.sp,
-                                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                // TAB 1: Visual Charts & Analytics (movable — KB-14)
+                chartsContent(details, outlineBorder)
 
                 // TAB 2: RSVP Headcount & Roster
-                if (selectedTab == 1) {
-                    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                        HeadcountSummaryCard(
-                            rsvp = details.headcountSummary,
-                            targetHeadcount = poll.targetHeadcount
-                        )
-
-                        // Participant Roster List
-                        Text(
-                            text = "PARTICIPANT ROSTER",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp,
-                            letterSpacing = 1.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                        // Grouped once per votes emission, not once per frame (KB-14)
-                        val votersGrouped = remember(details.votes) {
-                            details.votes.groupBy { it.voterId }
-                        }
-                        if (votersGrouped.isEmpty()) {
-                            Text(
-                                text = "No votes registered yet.",
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        } else {
-                            votersGrouped.values.forEach { voteList ->
-                                val firstVote = voteList.first()
-                                val selectedOptions = voteList.mapNotNull { v ->
-                                    details.options.find { it.id == v.optionId }?.text
-                                }
-
-                                Card(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    shape = MaterialTheme.shapes.large,
-                                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-                                    border = outlineBorder
-                                ) {
-                                    Row(
-                                        modifier = Modifier
-                                            .fillMaxWidth()
-                                            .padding(14.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                                    ) {
-                                        Box(
-                                            modifier = Modifier
-                                                .size(40.dp)
-                                                .clip(CircleShape)
-                                                .background(MaterialTheme.colorScheme.primaryContainer),
-                                            contentAlignment = Alignment.Center
-                                        ) {
-                                            Text(
-                                                text = if (poll.isAnonymous) "👤"
-                                                       else if (firstVote.voterName.isNotBlank()) firstVote.voterName.take(1).uppercase()
-                                                       else "👤",
-                                                fontWeight = FontWeight.Bold,
-                                                color = MaterialTheme.colorScheme.onPrimaryContainer
-                                            )
-                                        }
-
-                                        Column(modifier = Modifier.weight(1f)) {
-                                            Row(
-                                                verticalAlignment = Alignment.CenterVertically,
-                                                horizontalArrangement = Arrangement.spacedBy(6.dp)
-                                            ) {
-                                                Text(
-                                                    text = if (poll.isAnonymous) "Anonymous Voter" else firstVote.voterName,
-                                                    fontWeight = FontWeight.Bold,
-                                                    fontSize = 14.sp
-                                                )
-                                                if (firstVote.plusGuests > 0) {
-                                                    Text(
-                                                        text = "(+${firstVote.plusGuests} guests)",
-                                                        fontSize = 11.sp,
-                                                        color = MaterialTheme.colorScheme.primary,
-                                                        fontWeight = FontWeight.Medium
-                                                    )
-                                                }
-                                            }
-
-                                            Text(
-                                                text = "Chose: ${selectedOptions.joinToString(", ")}",
-                                                fontSize = 12.sp,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        }
-
-                                        // RSVP pill
-                                        val (rsvpBg, rsvpFg) = when (firstVote.rsvpStatus) {
-                                            "GOING" -> MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.primary
-                                            "MAYBE" -> StatusTokens.maybeContainer to StatusTokens.onMaybeContainer
-                                            else -> MaterialTheme.colorScheme.error.copy(alpha = 0.15f) to MaterialTheme.colorScheme.error
-                                        }
-                                        Box(
-                                            modifier = Modifier
-                                                .clip(RoundedCornerShape(50))
-                                                .background(rsvpBg)
-                                                .padding(horizontal = 10.dp, vertical = 4.dp)
-                                        ) {
-                                            Text(
-                                                text = firstVote.rsvpStatus,
-                                                fontSize = 10.sp,
-                                                fontWeight = FontWeight.Bold,
-                                                color = rsvpFg
-                                            )
-                                        }
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                // TAB 2: RSVP Headcount & Roster (movable — KB-14)
+                rsvpContent(details, outlineBorder)
 
                 // TAB 3: Comments & Feedback Notes
-                if (selectedTab == 2) {
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        Text(
-                            text = "PARTICIPANT NOTES & SUGGESTIONS",
-                            fontWeight = FontWeight.Bold,
-                            fontSize = 12.sp,
-                            letterSpacing = 1.sp,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-
-                        if (details.feedbackList.isEmpty()) {
-                            Card(
-                                modifier = Modifier.fillMaxWidth(),
-                                shape = MaterialTheme.shapes.large,
-                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-                                border = outlineBorder
-                            ) {
-                                Column(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .padding(24.dp),
-                                    horizontalAlignment = Alignment.CenterHorizontally
-                                ) {
-                                    Text(
-                                        text = "No comments or suggestions submitted yet.",
-                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        fontSize = 13.sp
-                                    )
-                                }
-                            }
-                        } else {
-                            val dateFormat = SimpleDateFormat("MMM dd, HH:mm", Locale.getDefault())
-                            details.feedbackList.forEach { item ->
-                                Card(
-                                    modifier = Modifier.fillMaxWidth(),
-                                    shape = MaterialTheme.shapes.large,
-                                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
-                                    border = outlineBorder
-                                ) {
-                                    Column(
-                                        modifier = Modifier.padding(16.dp),
-                                        verticalArrangement = Arrangement.spacedBy(6.dp)
-                                    ) {
-                                        Row(
-                                            modifier = Modifier.fillMaxWidth(),
-                                            horizontalArrangement = Arrangement.SpaceBetween,
-                                            verticalAlignment = Alignment.CenterVertically
-                                        ) {
-                                            Text(
-                                                text = item.voterName,
-                                                fontWeight = FontWeight.Bold,
-                                                fontSize = 13.sp
-                                            )
-                                            Text(
-                                                text = dateFormat.format(Date(item.timestamp)),
-                                                fontSize = 11.sp,
-                                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                                            )
-                                        }
-
-                                        Text(
-                                            text = "\"${item.comment}\"",
-                                            style = MaterialTheme.typography.bodyMedium,
-                                            color = MaterialTheme.colorScheme.onSurface
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+                // TAB 3: Comments & Feedback Notes (movable — KB-14)
+                notesContent(details, outlineBorder)
 
                 // Poll Controls & Deadline Simulation Toolbar Card
                 Card(
@@ -897,4 +620,314 @@ private fun WinnerSpotlightCard(
             }
         }
     }
+
+
 }
+
+/** Extracted tab body (KB-14): composed once, moved between positions
+     * by movableContentOf on tab switches — no dispose/recompose per switch. */
+    @Composable
+    private fun ChartsTabBody(details: PollWithDetails, outlineBorder: BorderStroke) {
+        val poll = details.poll
+        val winningOption = details.winningOption
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Text(
+            text = "VOTE DISTRIBUTION",
+            fontWeight = FontWeight.Bold,
+            fontSize = 12.sp,
+            letterSpacing = 1.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        if (details.totalVotes == 0) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                border = outlineBorder
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Text(text = "🗳️", fontSize = 30.sp)
+                    Text(
+                        text = "No votes yet",
+                        fontWeight = FontWeight.Bold,
+                        style = MaterialTheme.typography.titleMedium
+                    )
+                    Text(
+                        text = "Share the code ${poll.code} with your group — results appear here the moment votes land.",
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                    )
+                }
+            }
+        } else {
+            details.options.forEach { option ->
+                val voteCount = details.getOptionVoteCount(option.id)
+                val percent = details.getOptionVotePercent(option.id)
+                val isLeader = winningOption?.id == option.id && voteCount > 0
+                val voters = details.getOptionVoters(option.id)
+
+                AnalyticsBarOptionCard(
+                    option = option,
+                    voteCount = voteCount,
+                    votePercent = percent,
+                    totalVotes = details.totalVotes,
+                    isLeader = isLeader,
+                    voters = voters
+                )
+            }
+        }
+
+        // Average Rating Box if available
+        if (details.averageRating != null) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                border = outlineBorder
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(52.dp)
+                            .clip(CircleShape)
+                            .background(MaterialTheme.colorScheme.primaryContainer),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Star,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(28.dp)
+                        )
+                    }
+                    Column {
+                        Text(
+                            text = String.format(Locale.US, "%.1f / 5.0 Stars", details.averageRating),
+                            fontWeight = FontWeight.Bold,
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Text(
+                            text = "Average participant preference rating",
+                            fontSize = 12.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+    }
+    }
+
+    /** Extracted tab body (KB-14): composed once, moved between positions
+     * by movableContentOf on tab switches — no dispose/recompose per switch. */
+    @Composable
+    private fun RsvpTabBody(details: PollWithDetails, outlineBorder: BorderStroke) {
+        val poll = details.poll
+    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        HeadcountSummaryCard(
+            rsvp = details.headcountSummary,
+            targetHeadcount = poll.targetHeadcount
+        )
+
+        // Participant Roster List
+        Text(
+            text = "PARTICIPANT ROSTER",
+            fontWeight = FontWeight.Bold,
+            fontSize = 12.sp,
+            letterSpacing = 1.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        // Grouped once per votes emission, not once per frame (KB-14)
+        val votersGrouped = remember(details.votes) {
+            details.votes.groupBy { it.voterId }
+        }
+        if (votersGrouped.isEmpty()) {
+            Text(
+                text = "No votes registered yet.",
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
+        } else {
+            votersGrouped.values.forEach { voteList ->
+                val firstVote = voteList.first()
+                val selectedOptions = voteList.mapNotNull { v ->
+                    details.options.find { it.id == v.optionId }?.text
+                }
+
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.large,
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                    border = outlineBorder
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(14.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(40.dp)
+                                .clip(CircleShape)
+                                .background(MaterialTheme.colorScheme.primaryContainer),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = if (poll.isAnonymous) "👤"
+                                       else if (firstVote.voterName.isNotBlank()) firstVote.voterName.take(1).uppercase()
+                                       else "👤",
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
+                        }
+
+                        Column(modifier = Modifier.weight(1f)) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(6.dp)
+                            ) {
+                                Text(
+                                    text = if (poll.isAnonymous) "Anonymous Voter" else firstVote.voterName,
+                                    fontWeight = FontWeight.Bold,
+                                    fontSize = 14.sp
+                                )
+                                if (firstVote.plusGuests > 0) {
+                                    Text(
+                                        text = "(+${firstVote.plusGuests} guests)",
+                                        fontSize = 11.sp,
+                                        color = MaterialTheme.colorScheme.primary,
+                                        fontWeight = FontWeight.Medium
+                                    )
+                                }
+                            }
+
+                            Text(
+                                text = "Chose: ${selectedOptions.joinToString(", ")}",
+                                fontSize = 12.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        // RSVP pill
+                        val (rsvpBg, rsvpFg) = when (firstVote.rsvpStatus) {
+                            "GOING" -> MaterialTheme.colorScheme.primaryContainer to MaterialTheme.colorScheme.primary
+                            "MAYBE" -> StatusTokens.maybeContainer to StatusTokens.onMaybeContainer
+                            else -> MaterialTheme.colorScheme.error.copy(alpha = 0.15f) to MaterialTheme.colorScheme.error
+                        }
+                        Box(
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(50))
+                                .background(rsvpBg)
+                                .padding(horizontal = 10.dp, vertical = 4.dp)
+                        ) {
+                            Text(
+                                text = firstVote.rsvpStatus,
+                                fontSize = 10.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = rsvpFg
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+    }
+
+    /** Extracted tab body (KB-14): composed once, moved between positions
+     * by movableContentOf on tab switches — no dispose/recompose per switch. */
+    @Composable
+    private fun NotesTabBody(details: PollWithDetails, outlineBorder: BorderStroke) {
+        val poll = details.poll
+    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+            text = "PARTICIPANT NOTES & SUGGESTIONS",
+            fontWeight = FontWeight.Bold,
+            fontSize = 12.sp,
+            letterSpacing = 1.sp,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+
+        if (details.feedbackList.isEmpty()) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = MaterialTheme.shapes.large,
+                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                border = outlineBorder
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    Text(
+                        text = "No comments or suggestions submitted yet.",
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        fontSize = 13.sp
+                    )
+                }
+            }
+        } else {
+            val dateFormat = SimpleDateFormat("MMM dd, HH:mm", Locale.getDefault())
+            details.feedbackList.forEach { item ->
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = MaterialTheme.shapes.large,
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+                    border = outlineBorder
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = item.voterName,
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 13.sp
+                            )
+                            Text(
+                                text = dateFormat.format(Date(item.timestamp)),
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+
+                        Text(
+                            text = "\"${item.comment}\"",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+            }
+        }
+    }
+    }
+
