@@ -60,7 +60,13 @@ tests:
       emulator software rendering inflates absolutes). KB-14 stays OPEN for
       the screen restructure (AnimatedContent / movableContentOf or splitting
       tab bodies into stable composables); the model-layer caching is a real
-      algorithmic win worth landing independently.
+      algorithmic win worth landing independently. RESTRUCTURE LANDED
+      2026-12-01: tab bodies now parameterized movableContentOf (moves
+      composed nodes instead of rebuilding) — isolated A/B via stash on the
+      same fixture with the travertine shader in BOTH builds: 113 ms → 81 ms
+      median (28%), reproducible. The travertine background is now the
+      dominant emulator frame cost (61 ms was measured pre-texture) — see
+      PERF-07. KB-14 CLOSED on the emulator; real-device numbers unmeasured.
     bug_ref: KB-14
 
   # ---------------- Hygiene & cadence ----------------------------------------
@@ -112,3 +118,18 @@ tests:
       signal restored; re-test on runner-image changes
     result: quarantined 2026-11-30 (d994971 follow-up) — investigation hooks
       recorded here
+
+  - id: PERF-07
+    title: Travertine background cost on software rendering (documented trade-off)
+    area: performance
+    detail: >-
+      The divergence sweep's travertine BitmapShader background (one fill +
+      one shader quad) raised the results-screen median from ~61 ms
+      (pre-texture, post-model-cache) to ~113 ms (pre-movable measurement) on
+      the software-rendered emulator. Zero per-frame allocations (remember-
+      cached paint), and the identical web implementation measured 17 to 17ms
+      — on GPU hardware the class should stay cheap. Recorded as a trade-off,
+      not a defect: if low-end devices jank, the texture is the first lever
+      (splash-blend, lower tile alpha, or a low-end build without it).
+    expected: documented; no action on emulator numbers alone
+    result: documented 2026-12-01

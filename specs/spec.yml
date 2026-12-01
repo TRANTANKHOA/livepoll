@@ -764,6 +764,26 @@ specs:
     tests:
       - tests/batch-08-performance.yml#PERF-02
       - tests/batch-08-performance.yml#PERF-04
+  - id: SPEC-052
+    title: Tab bodies move, not rebuild, on tab switch
+    type: constraint
+    aspect: performance
+    attributes:
+      status: verified
+      priority: p2
+      bug_ref: KB-14
+    given: |
+      A poll with votes open on the results screen
+    when: |
+      The user switches between Charts / RSVP / Notes tabs
+    then: |
+      The three tab bodies are parameterized movableContentOf — composed
+      nodes move between positions (113 → 81 ms emulator median, isolated
+      A/B); the travertine background remains the dominant emulator cost
+      (PERF-07 trade-off note)
+    tests:
+      - tests/batch-08-performance.yml#PERF-03
+      - tests/batch-08-performance.yml#PERF-07
   - id: SPEC-046
     title: Results-screen tab switches stay inside the frame budget
     type: constraint
