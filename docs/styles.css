@@ -1,25 +1,36 @@
+/* Brand typeface: DM Sans (OFL), self-hosted — mirrors the app and vote.html.
+   License: fonts/OFL.txt */
+@font-face {
+  font-family: 'DM Sans';
+  src: url('fonts/DMSans-Variable.ttf') format('truetype-variations');
+  font-weight: 100 1000;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Earth-tone tokens — mirrors ui/theme/Color.kt / docs/vote.html (palettes.yml: earth). */
 :root {
-  --primary: #4F46E5;
-  --primary-hover: #4338CA;
-  --primary-container: #EEF2FF;
-  --on-primary-container: #3730A3;
-  
-  --secondary: #0284C7;
-  --secondary-container: #E0F2FE;
-  --on-secondary-container: #075985;
-  
-  --tertiary: #EA580C;
-  --tertiary-container: #FFEDD5;
-  
-  --bg: #F8FAFC;
-  --surface: #FFFFFF;
-  --surface-variant: #F1F5F9;
-  --surface-container-low: #F8FAFC;
-  --surface-container-high: #E2E8F0;
-  --on-surface: #0F172A;
-  --on-surface-variant: #475569;
-  --outline: #E2E8F0;
-  --outline-variant: #CBD5E1;
+  --primary: #C2410C;
+  --primary-hover: #9A3412;
+  --primary-container: #FFEDD5;
+  --on-primary-container: #7C2D12;
+
+  --secondary: #4A6B4E;
+  --secondary-container: #E4EBE3;
+  --on-secondary-container: #14532D;
+
+  --tertiary: #B45309;
+  --tertiary-container: #FEF3C7;
+
+  --bg: #FAF9F7;
+  --surface: #FEFDFB;
+  --surface-variant: #F5F4F0;
+  --surface-container-low: #FAF9F7;
+  --surface-container-high: #E7E5E4;
+  --on-surface: #1C1917;
+  --on-surface-variant: #57534E;
+  --outline: #E7E5E4;
+  --outline-variant: #D6D3D1;
 
   --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
   --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
@@ -43,8 +54,11 @@ html {
 }
 
 body {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Travertine brand canvas — same tile + mechanism as vote.html. */
   background-color: var(--bg);
+  background-image: url('tex-travertine.png');
+  background-size: 256px 256px;
   color: var(--on-surface);
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
@@ -85,14 +99,10 @@ header {
 .brand-icon {
   width: 36px;
   height: 36px;
-  background: linear-gradient(135deg, var(--primary), var(--secondary));
   border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.15rem;
-  color: white;
-  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+  object-fit: cover;
+  display: block;
+  box-shadow: 0 4px 10px rgba(59, 26, 11, 0.25);
 }
 
 .brand-title {
@@ -139,7 +149,7 @@ header {
 
 .nav-link:hover, .dropdown-trigger:hover, .nav-item:hover .dropdown-trigger {
   color: var(--primary);
-  background: rgba(79, 70, 229, 0.08);
+  background: rgba(194, 65, 12, 0.08);
 }
 
 .dropdown-chevron {
@@ -335,7 +345,7 @@ header {
 .btn-primary {
   background: var(--primary);
   color: white;
-  box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+  box-shadow: 0 4px 14px rgba(194, 65, 12, 0.35);
 }
 
 .btn-primary:active {
@@ -382,7 +392,7 @@ header {
   font-weight: 700;
   background: var(--primary-container);
   color: var(--on-primary-container);
-  border: 1px solid rgba(79, 70, 229, 0.2);
+  border: 1px solid rgba(194, 65, 12, 0.2);
 }
 
 .hero-title {
@@ -391,7 +401,7 @@ header {
   line-height: 1.15;
   letter-spacing: -0.03em;
   margin-bottom: 1rem;
-  color: #0F172A;
+  color: #1C1917;
 }
 
 .hero-title span {
@@ -436,7 +446,7 @@ header {
 
 /* Page Header for subpages */
 .page-hero {
-  background: linear-gradient(180deg, #FFFFFF 0%, #EEF2FF 100%);
+  background: linear-gradient(180deg, #FEFDFB 0%, #FFEDD5 100%);
   border-bottom: 1px solid var(--outline);
   padding: 3rem 1.25rem 2.5rem;
   text-align: center;
@@ -475,8 +485,8 @@ header {
   max-width: 380px;
   background: #FFFFFF;
   border-radius: 36px;
-  border: 6px solid #0F172A;
-  box-shadow: var(--shadow-xl), 0 15px 35px -10px rgba(79, 70, 229, 0.25);
+  border: 6px solid #1C1917;
+  box-shadow: var(--shadow-xl), 0 15px 35px -10px rgba(194, 65, 12, 0.25);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -489,14 +499,14 @@ header {
 }
 
 @keyframes pulseGlow {
-  0% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0.7); }
-  70% { box-shadow: 0 0 0 18px rgba(79, 70, 229, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(79, 70, 229, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(194, 65, 12, 0.7); }
+  70% { box-shadow: 0 0 0 18px rgba(194, 65, 12, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(194, 65, 12, 0); }
 }
 
 .phone-notch {
   height: 20px;
-  background: #0F172A;
+  background: #1C1917;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -566,7 +576,7 @@ header {
   font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
-  border: 1px solid rgba(79, 70, 229, 0.2);
+  border: 1px solid rgba(194, 65, 12, 0.2);
 }
 
 /* Interactive Poll Card */
@@ -637,7 +647,7 @@ header {
 }
 
 .mock-option-item.selected {
-  background: #EEF2FF;
+  background: #FFEDD5;
   border-color: var(--primary);
 }
 
@@ -646,14 +656,14 @@ header {
   left: 0;
   top: 0;
   bottom: 0;
-  background: rgba(79, 70, 229, 0.15);
+  background: rgba(194, 65, 12, 0.15);
   border-radius: 8px;
   transition: width 0.35s ease;
   z-index: 1;
 }
 
 .mock-option-item.selected .mock-option-bar {
-  background: rgba(79, 70, 229, 0.25);
+  background: rgba(194, 65, 12, 0.25);
 }
 
 .mock-option-content {
@@ -1052,7 +1062,7 @@ td:first-child {
   background: var(--primary);
   color: #FFFFFF;
   border-color: var(--primary);
-  box-shadow: 0 3px 10px rgba(79, 70, 229, 0.3);
+  box-shadow: 0 3px 10px rgba(194, 65, 12, 0.3);
 }
 
 .flow-pipeline-grid {
@@ -1085,7 +1095,7 @@ td:first-child {
 }
 
 .arch-node-card.front-layer {
-  border-top: 4px solid #4F46E5;
+  border-top: 4px solid #C2410C;
 }
 
 .arch-node-card.back-layer {
@@ -1148,12 +1158,12 @@ td:first-child {
 }
 
 .arch-spec-list code {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   background: #E2E8F0;
   padding: 0.15rem 0.35rem;
   border-radius: 4px;
   font-size: 0.75rem;
-  color: #0F172A;
+  color: #1C1917;
   font-weight: 600;
 }
 
@@ -1208,8 +1218,8 @@ td:first-child {
 
 /* Flow Summary Explainer Box */
 .flow-summary-box {
-  background: #EEF2FF;
-  border: 1.5px solid rgba(79, 70, 229, 0.25);
+  background: #FFEDD5;
+  border: 1.5px solid rgba(194, 65, 12, 0.25);
   border-radius: var(--radius-md);
   padding: 1rem 1.25rem;
 }
@@ -1235,13 +1245,13 @@ td:first-child {
 }
 
 .flow-summary-desc code {
-  font-family: 'JetBrains Mono', monospace;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   background: #E0E7FF;
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
   font-size: 0.78rem;
   font-weight: 700;
-  color: #3730A3;
+  color: #7C2D12;
 }
 
 @media (max-width: 960px) {
@@ -1293,7 +1303,7 @@ footer {
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%) translateY(100px);
-  background: #0F172A;
+  background: #1C1917;
   color: #FFF;
   padding: 0.75rem 1.25rem;
   border-radius: var(--radius-md);
