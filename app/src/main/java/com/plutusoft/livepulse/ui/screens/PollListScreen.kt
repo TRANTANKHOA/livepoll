@@ -9,6 +9,7 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -196,8 +197,15 @@ fun PollListScreen(
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(8.dp)
                         ) {
+                            // Logo pigment flips with the theme, like every
+                            // other brand token: ink bars on stone by day,
+                            // warm-white on night (launcher always uses the
+                            // night glyph over the clay gradient).
                             Image(
-                                painter = painterResource(R.drawable.ic_poll_logo),
+                                painter = painterResource(
+                                    if (isSystemInDarkTheme()) R.drawable.ic_poll_logo
+                                    else R.drawable.ic_poll_logo_day
+                                ),
                                 contentDescription = null,
                                 modifier = Modifier
                                     .size(34.dp)
