@@ -113,7 +113,7 @@
     <!-- Step 2: SHA-1 & Google Sign-In Extraction -->
     <div style="background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm); margin-bottom: 2rem;">
       <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-        <span style="font-size: 1.5rem; background: #EEF2FF; color: var(--primary); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800;">2</span>
+        <span style="font-size: 1.5rem; background: #FFEDD5; color: var(--primary); width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800;">2</span>
         <div>
           <h2 style="margin: 0; font-size: 1.25rem; color: var(--on-surface);">Keystore & SHA-1 Fingerprint Extraction</h2>
           <span style="font-size: 0.8rem; color: var(--on-surface-variant);">Required for Google Sign-In & Play Integrity</span>
@@ -128,7 +128,7 @@
         <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #94A3B8; margin-bottom: 0.5rem;">
           <span>TERMINAL (DEBUG KEYSTORE)</span>
         </div>
-        <pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #38BDF8; overflow-x: auto;"><code>keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android</code></pre>
+        <pre style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: #38BDF8; overflow-x: auto;"><code>keytool -list -v -keystore ~/.android/debug.keystore -alias androiddebugkey -storepass android -keypass android</code></pre>
       </div>
 
       <p style="font-size: 0.85rem; color: var(--on-surface-variant); margin-bottom: 1rem;">
@@ -143,14 +143,14 @@
         <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #94A3B8; margin-bottom: 0.5rem;">
           <span>.ENV (REPO ROOT, GIT-IGNORED)</span>
         </div>
-        <pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #38BDF8; overflow-x: auto;"><code>WEB_CLIENT_ID=1234567890-abcdef.apps.googleusercontent.com</code></pre>
+        <pre style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: #38BDF8; overflow-x: auto;"><code>WEB_CLIENT_ID=1234567890-abcdef.apps.googleusercontent.com</code></pre>
       </div>
     </div>
 
     <!-- Step 3: Release Keystore & App Signing -->
     <div style="background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm); margin-bottom: 2rem;">
       <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-        <span style="font-size: 1.5rem; background: #E0F2FE; color: #0369A1; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800;">3</span>
+        <span style="font-size: 1.5rem; background: #E4EBE3; color: #0369A1; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800;">3</span>
         <div>
           <h2 style="margin: 0; font-size: 1.25rem; color: var(--on-surface);">Release Keystore & App Signing</h2>
           <span style="font-size: 0.8rem; color: var(--on-surface-variant);">Required for a signed .aab and for Google Sign-In on release builds</span>
@@ -165,7 +165,7 @@
         <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #94A3B8; margin-bottom: 0.5rem;">
           <span>TERMINAL</span>
         </div>
-        <pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #38BDF8; overflow-x: auto;"><code>bash scripts/generate-release-keystore.sh</code></pre>
+        <pre style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: #38BDF8; overflow-x: auto;"><code>bash scripts/generate-release-keystore.sh</code></pre>
       </div>
 
       <p style="font-size: 0.9rem; color: var(--on-surface-variant); margin-bottom: 0.5rem;">
@@ -176,7 +176,7 @@
         <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #94A3B8; margin-bottom: 0.5rem;">
           <span>SHELL / CI ENVIRONMENT</span>
         </div>
-        <pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #38BDF8; overflow-x: auto;"><code>export KEYSTORE_PATH=/absolute/path/to/release.keystore
+        <pre style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: #38BDF8; overflow-x: auto;"><code>export KEYSTORE_PATH=/absolute/path/to/release.keystore
 export STORE_PASSWORD='&lt;your-keystore-password&gt;'
 export KEY_PASSWORD='&lt;your-key-password&gt;'</code></pre>
       </div>
@@ -212,7 +212,7 @@ export KEY_PASSWORD='&lt;your-key-password&gt;'</code></pre>
         <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #94A3B8; margin-bottom: 0.5rem;">
           <span>BUILD COMMAND (WRAPS ./gradlew bundleRelease + assembleRelease)</span>
         </div>
-        <pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #38BDF8; overflow-x: auto;"><code>bash scripts/build-release.sh</code></pre>
+        <pre style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: #38BDF8; overflow-x: auto;"><code>bash scripts/build-release.sh</code></pre>
       </div>
 
       <p style="font-size: 0.85rem; color: var(--on-surface-variant);">
@@ -223,7 +223,7 @@ export KEY_PASSWORD='&lt;your-key-password&gt;'</code></pre>
     <!-- Step 5: Google Play Store Release Checklist -->
     <div style="background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm); margin-bottom: 2rem;">
       <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-        <span style="font-size: 1.5rem; background: #F3E8FF; color: #6B21A8; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800;">5</span>
+        <span style="font-size: 1.5rem; background: #FEF3C7; color: #92400E; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800;">5</span>
         <div>
           <h2 style="margin: 0; font-size: 1.25rem; color: var(--on-surface);">Google Play Store Pre-Launch Checklist</h2>
           <span style="font-size: 0.8rem; color: var(--on-surface-variant);">Verify all launch standards prior to submitting</span>
@@ -261,7 +261,7 @@ export KEY_PASSWORD='&lt;your-key-password&gt;'</code></pre>
     <!-- Step 6: Browser Access: Docs & Demo Hosting -->
     <div style="background: var(--surface); border: 1px solid var(--outline-variant); border-radius: var(--radius-lg); padding: 1.75rem; box-shadow: var(--shadow-sm);">
       <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
-        <span style="font-size: 1.5rem; background: #E0E7FF; color: #3730A3; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800;">6</span>
+        <span style="font-size: 1.5rem; background: #FFEDD5; color: #7C2D12; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800;">6</span>
         <div>
           <h2 style="margin: 0; font-size: 1.25rem; color: var(--on-surface);">Browser Access: Docs &amp; Demo Site Hosting</h2>
           <span style="font-size: 0.8rem; color: var(--on-surface-variant);">Zero-Install Product Walkthrough on Any Device (Desktop, Mac, iOS, Chromebook)</span>
@@ -276,7 +276,7 @@ export KEY_PASSWORD='&lt;your-key-password&gt;'</code></pre>
         <div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: #94A3B8; margin-bottom: 0.5rem;">
           <span>TERMINAL (FIREBASE HOSTING)</span>
         </div>
-        <pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #38BDF8; overflow-x: auto;"><code>firebase init hosting   # public directory: docs
+        <pre style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: #38BDF8; overflow-x: auto;"><code>firebase init hosting   # public directory: docs
 firebase deploy --only hosting</code></pre>
       </div>
 

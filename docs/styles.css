@@ -548,16 +548,10 @@ header {
 }
 
 .app-brand-logo {
-  width: 26px;
-  height: 26px;
-  background: var(--primary);
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
   border-radius: 7px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: bold;
 }
 
 .app-title-text {
@@ -1091,7 +1085,7 @@ td:first-child {
 }
 
 .arch-node-card.user-layer {
-  border-top: 4px solid #0284C7;
+  border-top: 4px solid #4A6B4E;
 }
 
 .arch-node-card.front-layer {
@@ -1099,7 +1093,7 @@ td:first-child {
 }
 
 .arch-node-card.back-layer {
-  border-top: 4px solid #9333EA;
+  border-top: 4px solid #4A6B4E;
 }
 
 .arch-node-card.db-layer {
@@ -1246,7 +1240,7 @@ td:first-child {
 
 .flow-summary-desc code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
-  background: #E0E7FF;
+  background: #FFEDD5;
   padding: 0.1rem 0.35rem;
   border-radius: 4px;
   font-size: 0.78rem;

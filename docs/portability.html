@@ -133,7 +133,7 @@
             <div style="font-size: 0.78rem; font-weight: 700; color: var(--primary); text-transform: uppercase; margin-bottom: 0.5rem;">Key Architecture Traits</div>
             <ul id="providerTraitsList" style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.85rem; color: var(--on-surface);">
               <li style="display: flex; gap: 0.5rem;"><span>⚡</span> <b>Sync Engine:</b> Bi-directional WebSocket <code>addSnapshotListener</code></li>
-              <li style="display: flex; gap: 0.5rem;"><span>🔑</span> <b>Auth Strategy:</b> Google Sign-In (CredentialManager) + Meta + Apple + Guest</li>
+              <li style="display: flex; gap: 0.5rem;"><span>🔑</span> <b>Auth Strategy:</b> Google Sign-In (CredentialManager) + Guest (FB/Apple planned)</li>
               <li style="display: flex; gap: 0.5rem;"><span>💾</span> <b>Local Cache:</b> Room SQLite (Instant UI response + offline queue)</li>
               <li style="display: flex; gap: 0.5rem;"><span>💰</span> <b>Cost:</b> 100% Free on Spark Tier (50k daily reads / 20k writes)</li>
             </ul>
@@ -143,11 +143,11 @@
         <!-- Right: Code Snippet / Repository Adapter -->
         <div style="background: #0F172A; border-radius: var(--radius-md); padding: 1.25rem; color: #F8FAFC; display: flex; flex-direction: column; justify-content: space-between;">
           <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 0.5rem; margin-bottom: 0.75rem;">
-            <span id="codeFilename" style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #94A3B8;">FirestorePollRepository.kt</span>
+            <span id="codeFilename" style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; color: #94A3B8;">FirestorePollRepository.kt</span>
             <span id="codeLangTag" style="font-size: 0.7rem; font-weight: 700; color: #38BDF8;">KOTLIN ADAPTER</span>
           </div>
 
-          <pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; line-height: 1.55; color: #E2E8F0; overflow-x: auto; flex: 1;"><code id="providerCodeSnippet"><span style="color: #64748B;">// Firebase Firestore Realtime Stream Adapter</span>
+          <pre style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; line-height: 1.55; color: #E2E8F0; overflow-x: auto; flex: 1;"><code id="providerCodeSnippet"><span style="color: #64748B;">// Firebase Firestore Realtime Stream Adapter</span>
 <span style="color: #F472B6;">class</span> <span style="color: #60A5FA;">FirestorePollRepository</span>(
     <span style="color: #F472B6;">private val</span> db: <span style="color: #38BDF8;">FirebaseFirestore</span>,
     <span style="color: #F472B6;">private val</span> pollDao: <span style="color: #38BDF8;">PollDao</span>
@@ -180,10 +180,10 @@
       
       <!-- Pillar 1: Repository Interface Abstraction -->
       <div class="feature-card">
-        <div class="feature-icon-box" style="background: rgba(79, 70, 229, 0.15); color: var(--primary);">🛡️</div>
+        <div class="feature-icon-box" style="background: rgba(194, 65, 12, 0.15); color: var(--primary);">🛡️</div>
         <h3>1. Strict Repository Interface Contract</h3>
         <p>The UI (Compose) and ViewModels communicate exclusively through the <code>PollRepository</code> interface. No Firebase or Google imports leak into the UI or domain modules.</p>
-        <div style="margin-top: 0.75rem; font-size: 0.82rem; background: var(--surface-variant); padding: 0.5rem 0.75rem; border-radius: 6px; font-family: 'JetBrains Mono', monospace;">
+        <div style="margin-top: 0.75rem; font-size: 0.82rem; background: var(--surface-variant); padding: 0.5rem 0.75rem; border-radius: 6px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;">
           interface PollRepository {<br>
           &nbsp;&nbsp;fun observePoll(id): Flow&lt;PollWithDetails?&gt;<br>
           &nbsp;&nbsp;suspend fun castVote(optionId, persona)<br>
@@ -204,9 +204,9 @@
 
       <!-- Pillar 3: Multi-Provider Authentication Matrix -->
       <div class="feature-card">
-        <div class="feature-icon-box" style="background: rgba(139, 92, 246, 0.15); color: #8B5CF6;">👥</div>
+        <div class="feature-icon-box" style="background: rgba(74, 107, 78, 0.15); color: #4A6B4E;">👥</div>
         <h3>3. Multi-Identity & Local Persona Support</h3>
-        <p>Authentication is decoupled from a single identity provider. Users can authenticate via Google CredentialManager, Apple Sign-In, Meta Facebook SDK, or Instant Local Guest mode.</p>
+        <p>Authentication is decoupled from a single identity provider. Users authenticate via Google CredentialManager or Instant Local Guest mode today; Apple Sign-In and the Meta SDK remain drop-in options on the same Firebase Auth layer.</p>
         <div style="margin-top: 0.75rem; font-size: 0.82rem; background: var(--surface-variant); padding: 0.5rem 0.75rem; border-radius: 6px;">
           <b>✓ In-App Persona Switcher:</b> Switch between Alex, Sarah Connor, and Marcus Aurelius without logging out to test group voting on one phone.
         </div>
@@ -231,10 +231,10 @@
           </tr>
         </thead>
         <tbody style="color: var(--on-surface-variant);">
-          <tr style="border-bottom: 1px solid var(--outline-variant); background: rgba(79, 70, 229, 0.04);">
+          <tr style="border-bottom: 1px solid var(--outline-variant); background: rgba(194, 65, 12, 0.04);">
             <td style="padding: 0.75rem 0.5rem; font-weight: 700; color: var(--primary);">🔥 Firebase Firestore (Current)</td>
             <td style="padding: 0.75rem 0.5rem;">TLS WebSockets (SnapshotListeners)</td>
-            <td style="padding: 0.75rem 0.5rem;">Google, Meta, Apple, Guest</td>
+            <td style="padding: 0.75rem 0.5rem;">Google, Guest (FB/Apple planned)</td>
             <td style="padding: 0.75rem 0.5rem;">Room SQLite (ACID)</td>
             <td style="padding: 0.75rem 0.5rem;"><span style="color: #10B981; font-weight: 700;">$0 / month</span> (Spark Free Tier)</td>
             <td style="padding: 0.75rem 0.5rem;"><span class="pill-badge" style="background:#DCFCE7; color:#166534;">Built-in</span></td>
@@ -268,7 +268,7 @@
     </div>
 
     <!-- Kotlin Multiplatform (KMP) Readiness -->
-    <div style="background: linear-gradient(135deg, #1E1B4B 0%, #0F172A 100%); border-radius: var(--radius-lg); padding: 1.75rem; color: #F8FAFC;">
+    <div style="background: linear-gradient(135deg, #292524 0%, #1C1917 100%); border-radius: var(--radius-lg); padding: 1.75rem; color: #F8FAFC;">
       <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem;">
         <span style="font-size: 1.5rem;">🌐</span>
         <h3 style="margin: 0; font-size: 1.25rem; color: #FFFFFF;">Future Portability: Kotlin Multiplatform (KMP) Ready</h3>
@@ -338,7 +338,7 @@
         descEl.innerHTML = 'LivePulse uses Firestore as a serverless real-time document store. Snapshot listeners stream delta updates directly into Kotlin <code>StateFlow</code> with sub-100ms latency. No servers, Docker containers, or maintenance required.';
         traitsListEl.innerHTML = `
           <li style="display: flex; gap: 0.5rem;"><span>⚡</span> <b>Sync Engine:</b> Bi-directional WebSocket <code>addSnapshotListener</code></li>
-          <li style="display: flex; gap: 0.5rem;"><span>🔑</span> <b>Auth Strategy:</b> Google Sign-In (CredentialManager) + Meta + Apple + Guest</li>
+          <li style="display: flex; gap: 0.5rem;"><span>🔑</span> <b>Auth Strategy:</b> Google Sign-In (CredentialManager) + Guest (FB/Apple planned)</li>
           <li style="display: flex; gap: 0.5rem;"><span>💾</span> <b>Local Cache:</b> Room SQLite (Instant UI response + offline queue)</li>
           <li style="display: flex; gap: 0.5rem;"><span>💰</span> <b>Cost:</b> 100% Free on Spark Tier (50k daily reads / 20k writes)</li>
         `;

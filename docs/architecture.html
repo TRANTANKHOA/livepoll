@@ -264,7 +264,7 @@
           </li>
           <li style="display: flex; gap: 0.5rem;">
             <span>👥</span>
-            <div><strong style="color: var(--on-surface);">In-App Multi-User Switcher:</strong> Quick-switch between verified Google, Facebook (Sarah Connor), Apple ID (Marcus Aurelius), and Custom personas on a <b>single device</b> to test live quorum consensus without physical multi-phone setups.</div>
+            <div><strong style="color: var(--on-surface);">Dev-Only Multi-User Switcher:</strong> Quick-switch between Google, Guest, and display-name personas on a <b>single device</b> to test live consensus without physical multi-phone setups. Hidden in release builds behind the dev-tools flag.</div>
           </li>
         </ul>
       </div>
@@ -298,10 +298,10 @@
     <!-- Kotlin Code Architecture Sample -->
     <div style="background: #0F172A; border-radius: var(--radius-lg); padding: 1.5rem; color: #F8FAFC; box-shadow: var(--shadow-md); margin-top: 2.5rem;">
       <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 0.75rem; margin-bottom: 1rem;">
-        <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.85rem; color: #38BDF8;">PollRepository.kt (Clean Architecture)</span>
+        <span style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85rem; color: #38BDF8;">PollRepository.kt (Clean Architecture)</span>
         <span style="font-size: 0.75rem; color: #94A3B8;">KOTLIN COROUTINES + FLOW</span>
       </div>
-      <pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; line-height: 1.55; color: #E2E8F0; overflow-x: auto;"><code><span style="color: #64748B;">// Real-time stream: Emits SQLite cache immediately, then updates from Cloud WebSocket</span>
+      <pre style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; line-height: 1.55; color: #E2E8F0; overflow-x: auto;"><code><span style="color: #64748B;">// Real-time stream: Emits SQLite cache immediately, then updates from Cloud WebSocket</span>
 <span style="color: #F472B6;">fun</span> <span style="color: #60A5FA;">observePoll</span>(pollId: <span style="color: #38BDF8;">String</span>): <span style="color: #38BDF8;">Flow</span>&lt;<span style="color: #38BDF8;">PollWithDetails?</span>&gt; = callbackFlow {
     <span style="color: #64748B;">// 1. Emit local Room cache instantly (0ms latency, 100% offline capable)</span>
     <span style="color: #F472B6;">val</span> localData = pollDao.getPollWithDetails(pollId)

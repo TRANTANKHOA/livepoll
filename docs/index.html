@@ -96,7 +96,7 @@
           ⚡ Try Interactive Demo
         </button>
         <button class="btn btn-tonal" id="heroSsoBtn" onclick="triggerHeroSsoModal()">
-          👥 Multi-User SSO Test
+          👥 Switch Demo User
         </button>
       </div>
     </div>
@@ -110,7 +110,7 @@
           <!-- Top App Bar -->
           <div class="app-topbar">
             <div class="app-topbar-left">
-              <div class="app-brand-logo">⚡</div>
+              <img class="app-brand-logo" src="ic_poll_logo.png" alt="LivePulse logo">
               <div>
                 <div class="app-title-text">LivePulse</div>
                 <div style="font-size: 0.65rem; color: var(--on-surface-variant);">Active Consensus</div>
@@ -125,7 +125,7 @@
 
           <!-- Quick Action Bar -->
           <div style="display: flex; gap: 0.35rem; justify-content: space-between;">
-            <button onclick="toggleActiveFilter()" style="font-size: 0.72rem; font-weight: 700; background: #EEF2FF; color: #3730A3; padding: 0.35rem 0.55rem; border-radius: 8px; border: 1px solid rgba(79, 70, 229, 0.2); cursor: pointer;">
+            <button onclick="toggleActiveFilter()" style="font-size: 0.72rem; font-weight: 700; background: var(--primary-container); color: var(--on-primary-container); padding: 0.35rem 0.55rem; border-radius: 8px; border: 1px solid rgba(194, 65, 12, 0.2); cursor: pointer;">
               ⚡ <span id="statsLabel">3 Active Polls</span>
             </button>
             <button onclick="openTemplatesModal()" style="font-size: 0.72rem; font-weight: 600; border: 1px solid var(--outline); background: #FFF; padding: 0.35rem 0.55rem; border-radius: 8px; cursor: pointer;">
@@ -168,8 +168,8 @@
               </div>
               <div class="rsvp-btn-group">
                 <div class="rsvp-mini-btn active" id="rsvpYes" onclick="setRsvp('yes')">✅ Going (+1)</div>
-                <div class="rsvp-mini-btn" id="rsvpSolo" onclick="setRsvp('solo')">🙋 Just Me</div>
                 <div class="rsvp-mini-btn" id="rsvpMaybe" onclick="setRsvp('maybe')">❓ Maybe</div>
+                <div class="rsvp-mini-btn" id="rsvpCantGo" onclick="setRsvp('cant_go')">✕ Can't Go</div>
               </div>
             </div>
 
@@ -191,7 +191,7 @@
           <div class="mock-card" id="secondPollCard" style="cursor: pointer;" onclick="switchActivePoll(1)">
             <div style="display: flex; gap: 0.5rem; align-items: center; justify-content: space-between;">
               <div style="display: flex; gap: 0.5rem; align-items: center;">
-                <div class="mock-category-icon" id="secondIcon" style="background: #E0F2FE;">🍻</div>
+                <div class="mock-category-icon" id="secondIcon" style="background: var(--secondary-container);">🍻</div>
                 <div>
                   <div style="font-weight: 700; font-size: 0.8rem;" id="secondTitle">Friday Drinks & Rooftop</div>
                   <div style="font-size: 0.66rem; color: var(--on-surface-variant);" id="secondSubtitle">Code: <b>DRK777</b> • Tap to switch</div>
@@ -210,14 +210,14 @@
                 <button class="sheet-close-btn" onclick="closeSheet('userSwitcherSheet')">✕</button>
               </div>
               <p style="font-size: 0.72rem; color: var(--on-surface-variant); margin-bottom: 0.6rem;">
-                Test multi-user quorum consensus & live score recalculations:
+                Switch person to see votes and headcounts update live:
               </p>
               <div class="user-select-item" onclick="selectUser(0)">
                 <div style="display: flex; align-items: center; gap: 0.4rem;">
                   <span style="font-size: 1.1rem;">🧑‍💻</span>
                   <div>
                     <div style="font-weight: 700; font-size: 0.8rem;">Alex</div>
-                    <div style="font-size: 0.62rem; color: var(--on-surface-variant);">Google SSO • Creator</div>
+                    <div style="font-size: 0.62rem; color: var(--on-surface-variant);">Google Sign-In • Creator</div>
                   </div>
                 </div>
                 <span style="color: var(--primary); font-weight: 700; font-size: 0.72rem;">Select</span>
@@ -227,7 +227,7 @@
                   <span style="font-size: 1.1rem;">👩‍🎨</span>
                   <div>
                     <div style="font-weight: 700; font-size: 0.8rem;">Sarah Connor</div>
-                    <div style="font-size: 0.62rem; color: var(--on-surface-variant);">Facebook SSO • Voter</div>
+                    <div style="font-size: 0.62rem; color: var(--on-surface-variant);">Guest • Voter</div>
                   </div>
                 </div>
                 <span style="color: var(--primary); font-weight: 700; font-size: 0.72rem;">Select</span>
@@ -237,7 +237,7 @@
                   <span style="font-size: 1.1rem;">👨‍💼</span>
                   <div>
                     <div style="font-weight: 700; font-size: 0.8rem;">Marcus Aurelius</div>
-                    <div style="font-size: 0.62rem; color: var(--on-surface-variant);">Apple SSO • Voter</div>
+                    <div style="font-size: 0.62rem; color: var(--on-surface-variant);">Display name • Voter</div>
                   </div>
                 </div>
                 <span style="color: var(--primary); font-weight: 700; font-size: 0.72rem;">Select</span>
@@ -293,7 +293,7 @@
                 <button class="sheet-close-btn" onclick="closeSheet('joinSheet')">✕</button>
               </div>
               <div style="margin: 0.6rem 0;">
-                <input type="text" id="joinCodeInput" maxlength="6" placeholder="e.g. SOC5V5" style="width: 100%; text-align: center; text-transform: uppercase; font-family: 'JetBrains Mono', monospace; font-size: 1.1rem; font-weight: 800; padding: 0.5rem; border: 2px solid var(--primary); border-radius: 8px; outline: none;" value="SOC5V5" />
+                <input type="text" id="joinCodeInput" maxlength="6" placeholder="e.g. SOC5V5" style="width: 100%; text-align: center; text-transform: uppercase; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.1rem; font-weight: 800; padding: 0.5rem; border: 2px solid var(--primary); border-radius: 8px; outline: none;" value="SOC5V5" />
               </div>
               <button class="btn btn-primary" style="width: 100%; padding: 0.5rem; min-height: 42px;" onclick="submitJoinCode()">
                 Join Poll
@@ -309,9 +309,9 @@
                 <button class="sheet-close-btn" onclick="closeSheet('resultsSheet')">✕</button>
               </div>
               <div style="background: var(--surface-variant); padding: 0.65rem; border-radius: 10px; margin-bottom: 0.65rem;">
-                <div style="font-size: 0.75rem; font-weight: 700; color: var(--primary);">🏆 Leading Choice:</div>
+                <div style="font-size: 0.75rem; font-weight: 700; color: var(--primary);">🏆 In the lead:</div>
                 <div style="font-weight: 800; font-size: 0.85rem;" id="resultsLeader">Thursday 7:00 PM</div>
-                <div style="font-size: 0.65rem; color: var(--on-surface-variant); margin-top: 3px;" id="resultsLeaderStats">65% of Total Votes • Quorum Reached</div>
+                <div style="font-size: 0.65rem; color: var(--on-surface-variant); margin-top: 3px;" id="resultsLeaderStats">65% of votes • Target reached</div>
               </div>
               <button class="btn btn-primary" style="width: 100%; padding: 0.45rem; font-size: 0.75rem; margin-bottom: 0.35rem; min-height: 38px;" onclick="downloadCsvMock()">
                 💾 Export CSV Report
@@ -340,7 +340,7 @@
       <a href="architecture.html" class="hub-card">
         <div>
           <div class="hub-card-top">
-            <div class="hub-card-icon" style="background: #EEF2FF; color: var(--primary);">🏛️</div>
+            <div class="hub-card-icon" style="background: var(--primary-container); color: var(--on-primary-container);">🏛️</div>
             <div>
               <h3 class="hub-card-title">System Architecture</h3>
               <span class="hub-card-tag" style="color: var(--primary);">Offline-First & Reactive Flows</span>
@@ -360,10 +360,10 @@
       <a href="portability.html" class="hub-card">
         <div>
           <div class="hub-card-top">
-            <div class="hub-card-icon" style="background: #E0F2FE; color: #0284C7;">🔄</div>
+            <div class="hub-card-icon" style="background: var(--secondary-container); color: var(--on-secondary-container);">🔄</div>
             <div>
               <h3 class="hub-card-title">Backend Portability</h3>
-              <span class="hub-card-tag" style="color: #0284C7;">Zero Vendor Lock-in</span>
+              <span class="hub-card-tag" style="color: var(--secondary);">Zero Vendor Lock-in</span>
             </div>
           </div>
           <p class="hub-card-desc">
@@ -380,10 +380,10 @@
       <a href="defense.html" class="hub-card">
         <div>
           <div class="hub-card-top">
-            <div class="hub-card-icon" style="background: #F3E8FF; color: #8B5CF6;">🛡️</div>
+            <div class="hub-card-icon" style="background: #FEF3C7; color: #B45309;">🛡️</div>
             <div>
               <h3 class="hub-card-title">Distributed Attack Defense</h3>
-              <span class="hub-card-tag" style="color: #8B5CF6;">5-Layer Zero-Trust Security</span>
+              <span class="hub-card-tag" style="color: #B45309;">5-Layer Zero-Trust Security</span>
             </div>
           </div>
           <p class="hub-card-desc">
@@ -435,8 +435,8 @@
 
       <div class="feature-card">
         <div class="feature-icon-box">👥</div>
-        <h3>Multi-User Social SSO</h3>
-        <p>Switch identities seamlessly between Google, Facebook, and Apple test profiles to simulate real consensus, multi-device quorum tests, and instant rank updates.</p>
+        <h3>Google Sign-In & Guest Mode</h3>
+        <p>Sign in with Google to sync your votes across devices — or jump straight in as a guest with no account at all. Your call, zero friction either way.</p>
       </div>
 
       <div class="feature-card">
@@ -455,6 +455,12 @@
         <div class="feature-icon-box">🚀</div>
         <h3>1-Tap Ready Templates</h3>
         <p>Pre-populated templates for sports pitches, Friday happy hours, dinner choices, camping trips, and sprint retros ready in a single tap.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon-box">🌐</div>
+        <h3>Vote in Any Browser</h3>
+        <p>Share a link or a 6-character code and friends vote straight from any phone or laptop browser — no app install, no account, results update live.</p>
       </div>
 
       <div class="feature-card">
@@ -585,8 +591,8 @@
       currentUserIndex: 0,
       users: [
         { id: 'user_alex', name: 'Alex (Google)', avatar: '🧑‍💻', provider: 'Google', rsvp: 'yes', votedOption: 0 },
-        { id: 'user_sarah', name: 'Sarah Connor', avatar: '👩‍🎨', provider: 'Facebook', rsvp: 'solo', votedOption: 1 },
-        { id: 'user_marcus', name: 'Marcus Aurelius', avatar: '👨‍💼', provider: 'Apple', rsvp: 'yes', votedOption: 0 }
+        { id: 'user_sarah', name: 'Sarah Connor', avatar: '👩‍🎨', provider: 'Guest', rsvp: 'maybe', votedOption: 1 },
+        { id: 'user_marcus', name: 'Marcus Aurelius', avatar: '👨‍💼', provider: 'Display name', rsvp: 'yes', votedOption: 0 }
       ],
       activePollIndex: 0,
       polls: [
@@ -596,7 +602,7 @@
           creator: 'Alex',
           code: 'SOC5V5',
           categoryIcon: '⚽',
-          categoryBg: '#EEF2FF',
+          categoryBg: '#FFEDD5',
           deadline: '⏰ 4h left',
           options: [
             { id: 0, text: 'Thu 7:00 PM (Downtown)', votes: 6, percent: 65, isWinner: true },
@@ -613,7 +619,7 @@
           creator: 'Sarah',
           code: 'DRK777',
           categoryIcon: '🍻',
-          categoryBg: '#E0F2FE',
+          categoryBg: '#E4EBE3',
           deadline: '⏰ Tomorrow',
           options: [
             { id: 0, text: 'Sky High Rooftop Bar', votes: 8, percent: 57, isWinner: true },
@@ -676,7 +682,7 @@
               <span>${isSelected ? '🔘' : '⚪'}</span>
               <span>${opt.text} ${opt.isWinner ? '🏆' : ''}</span>
             </span>
-            <span style="font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem;">${opt.percent}% (${opt.votes})</span>
+            <span style="font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.72rem;">${opt.percent}% (${opt.votes})</span>
           </div>
         `;
         optContainer.appendChild(optDiv);
@@ -695,13 +701,13 @@
 
     function renderRsvpButtons(rsvpStatus) {
       document.getElementById('rsvpYes').className = 'rsvp-mini-btn ' + (rsvpStatus === 'yes' ? 'active' : '');
-      document.getElementById('rsvpSolo').className = 'rsvp-mini-btn ' + (rsvpStatus === 'solo' ? 'active' : '');
       document.getElementById('rsvpMaybe').className = 'rsvp-mini-btn ' + (rsvpStatus === 'maybe' ? 'active' : '');
+      document.getElementById('rsvpCantGo').className = 'rsvp-mini-btn ' + (rsvpStatus === 'cant_go' ? 'active' : '');
 
       const textEl = document.getElementById('currentHeadcountText');
       if (rsvpStatus === 'yes') textEl.textContent = 'Going (+1 guest)';
-      else if (rsvpStatus === 'solo') textEl.textContent = 'Going (Solo)';
-      else textEl.textContent = 'Maybe (Not counted)';
+      else if (rsvpStatus === 'cant_go') textEl.textContent = "Can't go (not counted)";
+      else textEl.textContent = 'Maybe (not counted)';
     }
 
     function selectOption(optionId) {
@@ -733,12 +739,13 @@
       const oldStatus = user.rsvp;
       user.rsvp = status;
 
-      let oldContribution = oldStatus === 'yes' ? 2 : (oldStatus === 'solo' ? 1 : 0);
-      let newContribution = status === 'yes' ? 2 : (status === 'solo' ? 1 : 0);
+      let oldContribution = oldStatus === 'yes' ? 2 : 0;
+      let newContribution = status === 'yes' ? 2 : 0;
       poll.attendingCount += (newContribution - oldContribution);
 
       renderPoll();
-      showToast(`🎟️ RSVP updated to: ${status.toUpperCase()}`);
+      const rsvpLabels = { yes: 'Going (+1)', maybe: 'Maybe', cant_go: "Can't go" };
+      showToast(`🎟️ RSVP updated to: ${rsvpLabels[status] || status}`);
     }
 
     function recalculatePercentages(poll) {
@@ -796,7 +803,7 @@
       const poll = state.polls[state.activePollIndex];
       const leader = poll.options.find(o => o.isWinner) || poll.options[0];
       document.getElementById('resultsLeader').textContent = leader.text;
-      document.getElementById('resultsLeaderStats').textContent = `${leader.percent}% of votes • ${poll.totalVotes} Total Votes Cast`;
+      document.getElementById('resultsLeaderStats').textContent = `${leader.percent}% of votes • ${poll.totalVotes >= 5 ? 'Target reached' : poll.totalVotes + ' Total Votes Cast'}`;
       document.getElementById('resultsSheet').classList.add('active');
     }
 

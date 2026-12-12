@@ -88,16 +88,16 @@
     <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 3rem;">
       
       <!-- Layer 1 -->
-      <div style="background: var(--surface); border: 1px solid var(--outline-variant); border-left: 5px solid #0284C7; border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-sm);">
+      <div style="background: var(--surface); border: 1px solid var(--outline-variant); border-left: 5px solid #4A6B4E; border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-sm);">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
           <div style="display: flex; align-items: center; gap: 0.6rem;">
             <span style="font-size: 1.5rem;">🌐</span>
             <div>
               <h3 style="margin: 0; font-size: 1.15rem; color: var(--on-surface);">Layer 1: Edge & Volumetric DDoS Mitigation (L3/L4 & L7)</h3>
-              <span style="font-size: 0.75rem; color: #0284C7; font-weight: 700; text-transform: uppercase;">Infrastructure Ingestion Protection</span>
+              <span style="font-size: 0.75rem; color: #4A6B4E; font-weight: 700; text-transform: uppercase;">Infrastructure Ingestion Protection</span>
             </div>
           </div>
-          <span class="pill-badge" style="background: #E0F2FE; color: #0369A1;">Absorbs Gbps Floods</span>
+          <span class="pill-badge" style="background: #E4EBE3; color: #0369A1;">Absorbs Gbps Floods</span>
         </div>
         <p style="font-size: 0.88rem; color: var(--on-surface-variant); line-height: 1.6; margin-bottom: 0.75rem;">
           Volumetric attacks (SYN floods, UDP amplification, HTTP request storms) are absorbed at the global Anycast edge network (Google Cloud Armor / Cloudflare Edge / AWS Shield) before reaching the app's compute instances or triggering billing meters.
@@ -113,7 +113,7 @@
       </div>
 
       <!-- Layer 2 -->
-      <div style="background: var(--surface); border: 1px solid var(--outline-variant); border-left: 5px solid #4F46E5; border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-sm);">
+      <div style="background: var(--surface); border: 1px solid var(--outline-variant); border-left: 5px solid #C2410C; border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-sm);">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
           <div style="display: flex; align-items: center; gap: 0.6rem;">
             <span style="font-size: 1.5rem;">📱</span>
@@ -122,12 +122,12 @@
               <span style="font-size: 0.75rem; color: var(--primary); font-weight: 700; text-transform: uppercase;">Hardware Proof-of-Origin</span>
             </div>
           </div>
-          <span class="pill-badge" style="background: #EEF2FF; color: #3730A3;">Blocks Script Farms</span>
+          <span class="pill-badge" style="background: #FFEDD5; color: #7C2D12;">Blocks Script Farms</span>
         </div>
         <p style="font-size: 0.88rem; color: var(--on-surface-variant); line-height: 1.6; margin-bottom: 0.75rem;">
           To stop attackers writing simple Python <code>curl</code> scripts or launching thousands of headless emulators, LivePulse integrates <b>Hardware Device Attestation (Play Integrity / Firebase App Check)</b>. Every vote payload includes a cryptographically signed token proving it originated from a genuine, untampered physical Android device.
         </p>
-        <div style="background: #0F172A; border-radius: 8px; padding: 0.75rem 1rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #E2E8F0;">
+        <div style="background: #0F172A; border-radius: 8px; padding: 0.75rem 1rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.78rem; color: #E2E8F0;">
           <span style="color: #94A3B8;">// Android Client Play Integrity Attestation</span><br>
           <span style="color: #F472B6;">val</span> appCheckToken = FirebaseAppCheck.getInstance().getToken(<span style="color: #F472B6;">false</span>).await()<br>
           <span style="color: #64748B;">// Token contains hardware cryptographic signature validated by backend servers</span>
@@ -135,16 +135,16 @@
       </div>
 
       <!-- Layer 3 -->
-      <div style="background: var(--surface); border: 1px solid var(--outline-variant); border-left: 5px solid #8B5CF6; border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-sm);">
+      <div style="background: var(--surface); border: 1px solid var(--outline-variant); border-left: 5px solid #B45309; border-radius: var(--radius-md); padding: 1.5rem; box-shadow: var(--shadow-sm);">
         <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.75rem;">
           <div style="display: flex; align-items: center; gap: 0.6rem;">
             <span style="font-size: 1.5rem;">🔑</span>
             <div>
               <h3 style="margin: 0; font-size: 1.15rem; color: var(--on-surface);">Layer 3: Sybil & Short-Code Brute Force Prevention</h3>
-              <span style="font-size: 0.75rem; color: #8B5CF6; font-weight: 700; text-transform: uppercase;">Rate Limiting & Idempotency Keys</span>
+              <span style="font-size: 0.75rem; color: #B45309; font-weight: 700; text-transform: uppercase;">Rate Limiting & Idempotency Keys</span>
             </div>
           </div>
-          <span class="pill-badge" style="background: #F3E8FF; color: #6B21A8;">1 Vote Per Person</span>
+          <span class="pill-badge" style="background: #FEF3C7; color: #92400E;">1 Vote Per Person</span>
         </div>
         <p style="font-size: 0.88rem; color: var(--on-surface-variant); line-height: 1.6; margin-bottom: 0.75rem;">
           6-character join codes (e.g., <code>SOC5V5</code>) have 36^6 = ~2.17 billion combinations. To prevent automated scraping or guessing:
@@ -252,10 +252,10 @@
       <!-- Firestore Rules -->
       <div style="background: #0F172A; border-radius: var(--radius-lg); padding: 1.25rem; color: #F8FAFC;">
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 0.5rem; margin-bottom: 0.75rem;">
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #F59E0B;">firestore.rules</span>
+          <span style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: #F59E0B;">firestore.rules</span>
           <span style="font-size: 0.7rem; color: #94A3B8;">FIREBASE SECURITY</span>
         </div>
-        <pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; line-height: 1.5; color: #E2E8F0; overflow-x: auto;"><code>rules_version = '2';
+        <pre style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.75rem; line-height: 1.5; color: #E2E8F0; overflow-x: auto;"><code>rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     match /polls/{pollId} {
@@ -277,10 +277,10 @@ service cloud.firestore {
       <!-- PostgreSQL RLS -->
       <div style="background: #0F172A; border-radius: var(--radius-lg); padding: 1.25rem; color: #F8FAFC;">
         <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #334155; padding-bottom: 0.5rem; margin-bottom: 0.75rem;">
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; color: #10B981;">schema.sql (Postgres RLS)</span>
+          <span style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8rem; color: #10B981;">schema.sql (Postgres RLS)</span>
           <span style="font-size: 0.7rem; color: #94A3B8;">SUPABASE / POSTGRES</span>
         </div>
-        <pre style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; line-height: 1.5; color: #E2E8F0; overflow-x: auto;"><code>ALTER TABLE votes ENABLE ROW LEVEL SECURITY;
+        <pre style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.75rem; line-height: 1.5; color: #E2E8F0; overflow-x: auto;"><code>ALTER TABLE votes ENABLE ROW LEVEL SECURITY;
 
 -- 1. Public can read votes
 CREATE POLICY "Public votes are readable" 
