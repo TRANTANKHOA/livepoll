@@ -70,6 +70,55 @@ class UxCatalogScreenshotTest {
 
     private fun track(vm: PollViewModel) = vm.also { testVms.add(it) }
 
+    /**
+     * INFRA-05 root cause, from the timeout autopsy: the Room emission lands
+     * on the main looper via viewModelScope (stateIn), but waitUntil polls
+     * the condition WITHOUT draining queued main-thread tasks — so allPolls
+     * can hold the data while the condition still reads the old empty value
+     * forever (autopsy showed semantics=rendered, allPolls=2, minutes after
+     * the timeout threw). Espresso-sync calls DO drain the queue, so poke
+     * the semantics pump on every poll to flush pending main-thread tasks.
+     * The leftover race — compose's frame pump occasionally never flushing
+     * the queue during a whole wait — is what randomly killed one PollList
+     * test per CI run while siblings passed in milliseconds.
+     */
+    private fun awaitPollsNonEmpty(vm: PollViewModel, timeoutMillis: Long = 30_000) {
+        try {
+            composeTestRule.waitUntil(timeoutMillis) {
+                // Espresso-sync call as looper pump: forces queued main-thread
+                // tasks (the viewModelScope stateIn update) to run — plain
+                // waitUntil polling never drains them (INFRA-05).
+                composeTestRule.onAllNodesWithText("").fetchSemanticsNodes()
+                vm.allPolls.value.isNotEmpty()
+            }
+        } catch (e: androidx.compose.ui.test.ComposeTimeoutException) {
+            println("INFRA-05 autopsy =========")
+            val db = testDb
+            if (db == null) {
+                println("INFRA-05: no tracked db?!")
+            } else {
+                runCatching { println("INFRA-05: db poll count = " + runBlocking { db.pollDao().getPollsCount() }) }
+                    .onFailure { println("INFRA-05: db count query FAILED: $it") }
+                runCatching {
+                    val rows = runBlocking {
+                        kotlinx.coroutines.withTimeout(5_000) { db.pollDao().getAllPolls().first() }
+                    }
+                    println("INFRA-05: direct dao flow emitted ${rows.size} rows")
+                }.onFailure { println("INFRA-05: direct dao flow probe FAILED: $it") }
+            }
+            runCatching {
+                val nodes = composeTestRule.onAllNodesWithText("Pizza on Friday?").fetchSemanticsNodes().size
+                println("INFRA-05: semantics nodes showing seeded title = $nodes")
+            }.onFailure { println("INFRA-05: semantics probe FAILED: $it") }
+            println("INFRA-05: allPolls.value.size = ${vm.allPolls.value.size}")
+            Thread.getAllStackTraces().forEach { (t, st) ->
+                println("INFRA-05 thread ${t.name} (${t.state}): ${st.take(3).joinToString(" <- ")}")
+            }
+            println("INFRA-05 autopsy end =========")
+            throw e
+        }
+    }
+
     @get:Rule val resourceTeardown: org.junit.rules.TestRule =
         org.junit.rules.RuleChain.outerRule(org.junit.rules.TestRule { base, _ ->
             object : org.junit.runners.model.Statement() {
@@ -146,7 +195,7 @@ class UxCatalogScreenshotTest {
                 )
             }
         }
-        composeTestRule.waitUntil(timeoutMillis = 90_000) { vm.allPolls.value.isNotEmpty() }
+        awaitPollsNonEmpty(vm)
         composeTestRule.waitForIdle()
         composeTestRule.onRoot().captureRoboImage(filePath = "src/test/screenshots/ux_poll_list_demo.png")
     }
@@ -269,7 +318,7 @@ class UxCatalogScreenshotTest {
                 )
             }
         }
-        composeTestRule.waitUntil(timeoutMillis = 90_000) { vm.allPolls.value.isNotEmpty() }
+        awaitPollsNonEmpty(vm)
         composeTestRule.waitForIdle()
         composeTestRule.onRoot().captureRoboImage(filePath = "src/test/screenshots/ux_poll_list_sparse.png")
     }
@@ -289,7 +338,7 @@ class UxCatalogScreenshotTest {
                 )
             }
         }
-        composeTestRule.waitUntil(timeoutMillis = 90_000) { vm.allPolls.value.isNotEmpty() }
+        awaitPollsNonEmpty(vm)
         composeTestRule.waitForIdle()
         composeTestRule.onRoot().captureRoboImage(filePath = "src/test/screenshots/ux_poll_list_dark.png")
     }
@@ -309,7 +358,7 @@ class UxCatalogScreenshotTest {
                 )
             }
         }
-        composeTestRule.waitUntil(timeoutMillis = 90_000) { vm.allPolls.value.isNotEmpty() }
+        awaitPollsNonEmpty(vm)
         composeTestRule.waitForIdle()
         composeTestRule.onRoot().captureRoboImage(filePath = "src/test/screenshots/ux_poll_list_narrow.png")
     }

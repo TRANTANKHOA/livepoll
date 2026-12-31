@@ -844,7 +844,7 @@ specs:
     attributes:
       status: test-first
       priority: p1
-      note: "INFRA-05 re-opened with the suspected root cause fixed: the harness leaked one open in-memory DB (InvalidationTracker thread + native handle) per test — 30+ per JVM; on starved shared runners that randomly stalled allPolls emission"
+      note: "INFRA-05 root cause found: waitUntil polls without draining the Robolectric main looper — the stateIn emission sits queued behind the poll loop and compose's own pumps occasionally never flush it (autopsy: data present, semantics rendered, condition still reading stale empty). Fix: one Espresso-sync pump per poll in awaitPollsNonEmpty; DB-leak teardown fix kept as hygiene"
     given: |
       The unit suite runs the whole UxCatalogScreenshotTest class in one JVM
     when: |
