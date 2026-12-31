@@ -838,20 +838,21 @@ specs:
     tests:
       - tests/batch-08-performance.yml#PERF-06
   - id: SPEC-049
-    title: CI-hanging sparse-catalog test stays quarantined until root-caused
+    title: Catalog tests close their per-test database so runners cannot stall (INFRA-05)
     type: constraint
     aspect: infrastructure
     attributes:
-      status: quarantined
+      status: test-first
       priority: p1
-      note: "INFRA-05 — environmental deadlock on GitHub runners; re-enable on runner-image change"
+      note: "INFRA-05 re-opened with the suspected root cause fixed: the harness leaked one open in-memory DB (InvalidationTracker thread + native handle) per test — 30+ per JVM; on starved shared runners that randomly stalled allPolls emission"
     given: |
-      The GitHub pipeline runs the unit suite
+      The unit suite runs the whole UxCatalogScreenshotTest class in one JVM
     when: |
-      ux_pollListScreen_sparse is encountered
+      A catalog test finishes (pass, fail, or assume-skip)
     then: |
-      It is @Ignore'd (with re-enable note) so pipeline signal stays trustworthy;
-      siblings with identical seeding must keep passing in CI
+      Its in-memory database is closed in teardown — no tracker threads or
+      native handles accumulate; ux_pollListScreen_sparse runs unquarantined
+      as the canary for the fix
     tests:
       - tests/batch-08-performance.yml#INFRA-05
   - id: SPEC-050

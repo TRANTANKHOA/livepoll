@@ -8,6 +8,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.room.Room
 import androidx.room.RoomDatabase
+import androidx.lifecycle.viewModelScope
 import androidx.test.core.app.ApplicationProvider
 import com.plutusoft.livepulse.data.local.AppDatabase
 import com.plutusoft.livepulse.data.local.AuthPreferences
@@ -21,6 +22,7 @@ import com.plutusoft.livepulse.ui.theme.LivePulseTheme
 import com.plutusoft.livepulse.ui.viewmodel.PollViewModel
 import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
 import com.github.takahirom.roborazzi.captureRoboImage
+import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Rule
@@ -39,7 +41,23 @@ import org.robolectric.annotation.GraphicsMode
 @Config(qualifiers = RobolectricDeviceQualifiers.Pixel8, sdk = [34])
 class UxCatalogScreenshotTest {
 
-    @get:Rule val composeTestRule = createComposeRule()
+    // Registered only through resourceTeardown below (double registration
+    // would run its setup/teardown twice).
+    val composeTestRule = createComposeRule()
+
+    // One DB per test, closed after: every open in-memory database keeps a
+    // live InvalidationTracker thread + native SQLite handle, and a full
+    // class run used to leak 30+ of them into one JVM. On GitHub's shared
+    // runners that pressure is the suspected trigger behind the random
+    // "allPolls never emits" 90s hangs (INFRA-05: sparse/dark/narrow each
+    // hit it on different runs while siblings with identical seeding pass).
+    // Teardown order matters: the rule chain below disposes the composition
+    // first, then cancels the VM scopes (stops the WhileSubscribed upstream
+    // Room collectors), and only then closes the database — closing with a
+    // live collector throws SQLiteConnectionPool IllegalStateException
+    // (reproduced locally; exactly the sparse trio).
+    private var testDb: AppDatabase? = null
+    private val testVms = mutableListOf<PollViewModel>()
 
     private fun buildDb(): AppDatabase {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
@@ -47,7 +65,26 @@ class UxCatalogScreenshotTest {
             .allowMainThreadQueries()
             .setJournalMode(RoomDatabase.JournalMode.TRUNCATE)
             .build()
+            .also { testDb = it }
     }
+
+    private fun track(vm: PollViewModel) = vm.also { testVms.add(it) }
+
+    @get:Rule val resourceTeardown: org.junit.rules.TestRule =
+        org.junit.rules.RuleChain.outerRule(org.junit.rules.TestRule { base, _ ->
+            object : org.junit.runners.model.Statement() {
+                override fun evaluate() {
+                    try {
+                        base.evaluate()
+                    } finally {
+                        testVms.forEach { it.viewModelScope.cancel() }
+                        testVms.clear()
+                        testDb?.close()
+                        testDb = null
+                    }
+                }
+            }
+        }).around(composeTestRule)
 
     private fun buildSeededViewModel(): PollViewModel {
         val context = ApplicationProvider.getApplicationContext<android.content.Context>()
@@ -60,11 +97,11 @@ class UxCatalogScreenshotTest {
             groupDao = db.groupDao()
         )
         runBlocking { repository.ensureSeeded() }
-        return PollViewModel(
+        return track(PollViewModel(
             repository,
             NotificationPreferences(context),
             AuthPreferences(context)
-        )
+        ))
     }
 
     @Test
@@ -78,7 +115,7 @@ class UxCatalogScreenshotTest {
             notificationDao = db.notificationDao(),
             groupDao = db.groupDao()
         )
-        val vm = PollViewModel(repository, NotificationPreferences(context), AuthPreferences(context))
+        val vm = track(PollViewModel(repository, NotificationPreferences(context), AuthPreferences(context)))
         composeTestRule.setContent {
             LivePulseTheme {
                 PollListScreen(
@@ -204,7 +241,7 @@ class UxCatalogScreenshotTest {
             com.plutusoft.livepulse.data.local.entity.VoteEntity(id = "v3", pollId = "poll_partial", optionId = "opt_part_2", voterId = "u3", voterName = "Sam", timestamp = now)
         )
 
-        return PollViewModel(repository, NotificationPreferences(context), AuthPreferences(context)).also {
+        return track(PollViewModel(repository, NotificationPreferences(context), AuthPreferences(context))).also {
             runBlocking {
                 db.pollDao().insertPoll(barePoll)
                 db.pollOptionDao().insertOptions(bareOptions)
@@ -216,7 +253,9 @@ class UxCatalogScreenshotTest {
     }
 
     @Test
-    @org.junit.Ignore("CI quarantine (INFRA-05): hangs on GitHub runners — allPolls never emits for THIS test alone while sibling tests using the identical buildSparseViewModel seeding pass in <0.3 s; 30 s and 90 s bounds both exhausted (4 pipeline failures, incl. two on zero-app-code commits — runner-image dependent, predates all recent changes). Passes locally (forced runs, macOS arm64). Re-enable to retest after a runner-image change or when root-caused.")
+    // INFRA-05 reopen: quarantined at first (random 90s "allPolls never emits"
+    // hangs on runners only). The per-test DB leak fix below is the suspected
+    // root cause — if this hangs again, re-quarantine and look further.
     fun ux_pollListScreen_sparse() {
         val vm = buildSparseViewModel()
         composeTestRule.setContent {
