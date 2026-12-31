@@ -842,9 +842,9 @@ specs:
     type: constraint
     aspect: infrastructure
     attributes:
-      status: test-first
+      status: verified
       priority: p1
-      note: "INFRA-05 root cause found: waitUntil polls without draining the Robolectric main looper — the stateIn emission sits queued behind the poll loop and compose's own pumps occasionally never flush it (autopsy: data present, semantics rendered, condition still reading stale empty). Fix: one Espresso-sync pump per poll in awaitPollsNonEmpty; DB-leak teardown fix kept as hygiene"
+      note: "INFRA-05 CLOSED 2027-01-01: root cause was waitUntil polling without draining the Robolectric main looper — the stateIn emission sits queued behind the poll loop (autopsy proved data present + rendered while the wait starved). Fix: Espresso-sync looper pump per poll in awaitPollsNonEmpty (6abff48); pipeline green with sparse un-quarantined"
     given: |
       The unit suite runs the whole UxCatalogScreenshotTest class in one JVM
     when: |
