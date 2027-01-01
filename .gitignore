@@ -27,3 +27,6 @@ app/src/test/screenshots/ux_*.png
 __pycache__/
 # Spec tree for the Pages site: rendered fresh at deploy time
 docs/spec.html
+
+# Session ledgers (session-plan CLI owns these; local-only)
+.notes/
