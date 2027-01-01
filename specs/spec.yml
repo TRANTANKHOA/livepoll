@@ -10,7 +10,7 @@ specs:
       status: verified
       priority: p1
       bug_ref: KB-04
-      verified_scope: "web + app on local Firestore-emulator loop"
+      verification: "web + app on local Firestore-emulator loop"
     given: |
       A poll is open and the voter has already submitted a ballot
     when: |
@@ -322,7 +322,7 @@ specs:
     attributes:
       status: verified
       priority: p2
-      note: "candidate defect: change flow re-opens with no options pre-selected — voter must re-pick from memory"
+      note: "candidate defect OBSERVED 2026-11-28 (WEB-07) — RESOLVED same day by KB-08 (SPEC-031/WEB-09) — the change flow now pre-selects options and the RSVP chip from the cloud ballot"
     given: |
       A voter voted as GOING and the headcount includes them
     when: |
@@ -535,7 +535,7 @@ specs:
     attributes:
       status: verified
       priority: p3
-      caveat: "note content itself unverified by automation (APP-11 blocker); totals parity verified"
+      verification: "note content itself unverified by automation (APP-11 blocker); totals parity verified"
     parent: SPEC-028
     given: |
       A ballot with a note cast from the app
@@ -612,7 +612,7 @@ specs:
       A poll with the same code already exists locally or in the cloud
     then:
       - createPoll regenerates up to five times before committing
-      - Joins by code resolve to exactly one poll (no seeded duplicates accepted by the rules is out of scope — Firestore cannot enforce uniqueness)
+      - Joins by code resolve to exactly one poll — direct-API duplicate seeding stays possible (Firestore cannot enforce uniqueness) and is accepted as out of scope
     tests:
       - tests/batch-06-edges.yml#SEC-04
   - id: SPEC-037
@@ -705,7 +705,7 @@ specs:
       status: verified
       priority: p1
       bug_ref: KB-13
-      note: "rules cap selections at 50; full optionId membership needs the optionIds-flattening schema change (documented, not implemented)"
+      note: "rules cap selections at 50; full optionId membership needs the optionIds-flattening schema change (identified, not yet designed or implemented)"
     given: |
       A ballot in Firestore references an optionId that does not exist in the poll's options
     when: |
@@ -764,26 +764,6 @@ specs:
     tests:
       - tests/batch-08-performance.yml#PERF-02
       - tests/batch-08-performance.yml#PERF-04
-  - id: SPEC-052
-    title: Tab bodies move, not rebuild, on tab switch
-    type: constraint
-    aspect: performance
-    attributes:
-      status: verified
-      priority: p2
-      bug_ref: KB-14
-    given: |
-      A poll with votes open on the results screen
-    when: |
-      The user switches between Charts / RSVP / Notes tabs
-    then: |
-      The three tab bodies are parameterized movableContentOf — composed
-      nodes move between positions (113 → 81 ms emulator median, isolated
-      A/B); the travertine background remains the dominant emulator cost
-      (PERF-07 trade-off note)
-    tests:
-      - tests/batch-08-performance.yml#PERF-03
-      - tests/batch-08-performance.yml#PERF-07
   - id: SPEC-046
     title: Results-screen tab switches stay inside the frame budget
     type: constraint
@@ -840,7 +820,7 @@ specs:
   - id: SPEC-049
     title: Catalog tests close their per-test database so runners cannot stall (INFRA-05)
     type: constraint
-    aspect: infrastructure
+    aspect: infra
     attributes:
       status: verified
       priority: p1
@@ -888,3 +868,24 @@ specs:
       pass the type check — cosmetic gap only, not tracked as a defect
     tests:
       - tests/batch-09-rules-hardening.yml#SEC-08
+  - id: SPEC-052
+    title: Tab bodies move, not rebuild, on tab switch
+    type: constraint
+    aspect: performance
+    attributes:
+      status: verified
+      priority: p2
+      bug_ref: KB-14
+    given: |
+      A poll with votes open on the results screen
+    when: |
+      The user switches between Charts / RSVP / Notes tabs
+    then: |
+      The three tab bodies are parameterized movableContentOf — composed
+      nodes move between positions (113 → 81 ms emulator median, isolated
+      A/B; → 61 ms after the model-layer caching fix, SPEC-046); the
+      travertine background remains the dominant emulator cost
+      (PERF-07 trade-off note)
+    tests:
+      - tests/batch-08-performance.yml#PERF-03
+      - tests/batch-08-performance.yml#PERF-07

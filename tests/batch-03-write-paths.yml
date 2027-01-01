@@ -78,7 +78,9 @@ tests:
       dropped "1 going"→"0 going" with total unchanged (1 vote); app RSVP tab live-
       updated RSVP (1)→RSVP (0). NOTE: the change flow opens with NO options
       pre-selected — the voter must re-pick their whole selection from memory
-      (multi-select UX defect candidate, not fixed).
+      (multi-select UX defect candidate, not fixed — RESOLVED the same day by
+      KB-08, the change flow now pre-selects options + RSVP chip from the
+      cloud ballot; verified as WEB-09).
 
   # ---------------- Cross-platform sync ------------------------------------
   - id: SYNC-06
