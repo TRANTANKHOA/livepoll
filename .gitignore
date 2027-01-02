@@ -30,3 +30,12 @@ docs/spec.html
 
 # Session ledgers (session-plan CLI owns these; local-only)
 .notes/
+# Docs pages: rendered from docs-src/*.json at deploy time (docs-site runtime)
+docs/index.html
+docs/architecture.html
+docs/portability.html
+docs/defense.html
+docs/production.html
+docs/privacy.html
+# Archify diagram artifacts (shared viewer runtime = docs/diagrams/archify-runtime.js)
+docs/diagrams/
