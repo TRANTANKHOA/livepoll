@@ -39,3 +39,5 @@ docs/production.html
 docs/privacy.html
 # Archify diagram artifacts (shared viewer runtime = docs/diagrams/archify-runtime.js)
 docs/diagrams/
+# Local Firebase emulator/debug log
+firestore-debug.log
