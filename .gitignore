@@ -41,3 +41,6 @@ docs/privacy.html
 docs/diagrams/
 # Local Firebase emulator/debug log
 firestore-debug.log
+# Rendered docs pages (docs-site runtime), cont.
+docs/showcase.html
+docs/play-listing.html
